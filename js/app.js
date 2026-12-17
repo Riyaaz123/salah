@@ -3,7 +3,7 @@ import { store, dateKey, save as saveNow } from './store.js';
 import { sunnahForDay, recommend, byId } from './sunnah.js';
 import { CATEGORIES } from './adhkar.js';
 import * as Q from './quran.js';
-import { esc, fmtTime, fmtCountdown, hijri, toast, vibrate } from './util.js';
+import { esc, fmtTime, hijri, toast, vibrate } from './util.js';
 
 const $app = document.getElementById('app');
 const FARD = [
@@ -115,6 +115,93 @@ function locationCard() {
   </section>`;
 }
 
+// Sunnah attached to each prayer (from the app's own sunnah guide in sunnah.js)
+const PRAYER_SUNNAH = {
+  fajr: [['Before', [['fajr_before', '2', 'Sunnah']]], ['After', [['adhkar_morning', '', 'Morning adhkar']]]],
+  sunrise: [['After', [['duha', '2+', 'Duha']]]],
+  dhuhr: [['Before', [['dhuhr_before', '4', 'Sunnah']]], ['After', [['dhuhr_after', '2', 'Sunnah']]]],
+  asr: [['After', [['adhkar_evening', '', 'Evening adhkar']]]],
+  maghrib: [['After', [['maghrib_after', '2', 'Sunnah']]]],
+  isha: [['After', [['isha_after', '2', 'Sunnah'], ['witr', '', 'Witr']]], ['Night', [['tahajjud', '', 'Tahajjud']]]],
+};
+const ICON = { fajr: '🌄', sunrise: '🌅', dhuhr: '☀️', asr: '🌤️', maghrib: '🌇', isha: '🌙' };
+
+function fmtLeft(ms) {
+  if (ms < 0) ms = 0;
+  const h = Math.floor(ms / 3600000), m = Math.floor((ms % 3600000) / 60000), s = Math.floor((ms % 60000) / 1000);
+  if (h) return `${h}h ${String(m).padStart(2, '0')}m`;
+  if (m >= 10) return `${m}m`;
+  return `${m}m ${String(s).padStart(2, '0')}s`;
+}
+
+/** Which time window we're in right now, how long it lasts, and what's next. */
+function timeWindow(now) {
+  const t = timesFor(now);
+  const yIsha = timesFor(addDays(now, -1)).isha;
+  const tFajr = timesFor(addDays(now, 1)).fajr;
+  const duhaStart = new Date(t.sunrise.getTime() + 20 * 60000);
+  const duhaEnd = new Date(t.dhuhr.getTime() - 10 * 60000);
+  const dhuhr = now.getDay() === 5 ? "Jumu'ah" : 'Dhuhr';
+  const W = (label, from, until, endsWhat, next, nextAt, note) => ({ label, from, until, endsWhat, next, nextAt, note });
+  if (now < t.fajr) return W('Isha', yIsha, t.fajr, 'Isha ends at Fajr', 'Fajr', t.fajr, 'Night time: Tahajjud and du\'a in the last third');
+  if (now < t.sunrise) return W('Fajr', t.fajr, t.sunrise, 'Fajr ends at sunrise', dhuhr, t.dhuhr);
+  if (now < duhaStart) return W('Sunrise', t.sunrise, duhaStart, 'No salah until the sun has risen', dhuhr, t.dhuhr, `Fajr ended at ${fmtTime(t.sunrise)} · Duha starts ${fmtTime(duhaStart)}`);
+  if (now < duhaEnd) return W('Duha', duhaStart, duhaEnd, 'Duha ends just before Dhuhr', dhuhr, t.dhuhr, `Fajr ended at ${fmtTime(t.sunrise)}`);
+  if (now < t.dhuhr) return W('Zawal', duhaEnd, t.dhuhr, 'Sun at its peak, wait for Dhuhr', dhuhr, t.dhuhr);
+  if (now < t.asr) return W(dhuhr, t.dhuhr, t.asr, `${dhuhr} ends at Asr`, 'Asr', t.asr);
+  if (now < t.maghrib) return W('Asr', t.asr, t.maghrib, 'Asr ends at Maghrib', 'Maghrib', t.maghrib, 'Best to pray before the sun turns yellow');
+  if (now < t.isha) return W('Maghrib', t.maghrib, t.isha, 'Maghrib ends at Isha', 'Isha', t.isha);
+  return W('Isha', t.isha, tFajr, 'Isha ends at Fajr', 'Fajr', tFajr, 'Pray Witr before you sleep');
+}
+
+function timeCard(now) {
+  const w = timeWindow(now);
+  const pct = Math.min(100, Math.max(0, ((now - w.from) / (w.until - w.from)) * 100));
+  return `
+  <section class="card timecard">
+    <div class="tc-row">
+      <div class="tc-now">
+        <div class="tc-label">Now · ${esc(w.label)}</div>
+        <div class="tc-big"><span data-countdown="${w.until.getTime()}">${fmtLeft(w.until - now)}</span> <small>left</small></div>
+        <div class="tc-sub">${esc(w.endsWhat)} · ${fmtTime(w.until)}</div>
+      </div>
+      <div class="tc-next">
+        <div class="tc-label">Next · ${esc(w.next)}</div>
+        <div class="tc-mid">${fmtTime(w.nextAt)}</div>
+        <div class="tc-sub">in <span data-countdown="${w.nextAt.getTime()}">${fmtLeft(w.nextAt - now)}</span></div>
+      </div>
+    </div>
+    <div class="tc-bar"><div data-progress-from="${w.from.getTime()}" data-progress-to="${w.until.getTime()}" style="width:${pct}%"></div></div>
+    <div class="tc-foot"><span>${w.note ? esc(w.note) : ''}</span><span>📍 ${esc(store.settings.city || 'My location')}</span></div>
+  </section>`;
+}
+
+function weekStrip(selectedKey) {
+  const days = [...Array(14)].map((_, i) => addDays(new Date(), -13 + i));
+  return `
+  <div class="weekstrip">
+    ${days.map((d) => {
+      const k = dateKey(d);
+      const f = store.state.days[k]?.fard || {};
+      return `<a class="wday ${k === selectedKey ? 'sel' : ''}" href="#/today?d=${k}">
+        <span class="wd">${isToday(k) ? 'Today' : d.toLocaleDateString([], { weekday: 'short' })}</span>
+        <span class="wn">${d.getDate()}</span>
+        <span class="wdots">${FARD.map((p) => `<i class="${f[p.id] ? 'd-' + f[p.id] : ''}"></i>`).join('')}</span>
+      </a>`;
+    }).join('')}
+  </div>`;
+}
+
+function sunnahChips(id, key, day) {
+  const groups = PRAYER_SUNNAH[id] || [];
+  if (!groups.length) return '';
+  const chip = ([sid, n, txt]) => {
+    const on = !!day.sunnah[sid];
+    return `<button class="schip ${on ? 'on' : ''}" data-action="chip" data-id="${sid}" data-key="${key}" title="${esc(byId[sid]?.title || txt)}"><span class="sc-box">${on ? '✓' : ''}</span>${n ? `<b>${n}</b>&nbsp;·&nbsp;` : ''}${esc(txt)}</button>`;
+  };
+  return `<div class="chiprow">${groups.map(([label, items]) => `<span class="chip-group"><span class="chip-label">${label}</span>${items.map(chip).join('')}</span>`).join('')}</div>`;
+}
+
 function viewToday({ params }) {
   if (!hasLocation()) return `<header class="top"><h1>Assalamu alaykum</h1></header>${locationCard()}`;
   const key = params.d || dateKey();
@@ -125,11 +212,11 @@ function viewToday({ params }) {
   const day = store.day(key);
   const h = hijri(date, store.settings.hijriOffset);
   const friday = date.getDay() === 5;
-  const cur = today ? currentPrayer(t, now) : null;
-  const np = nextPrayer(now);
+  const curLabel = today ? timeWindow(now).label : null;
   const doneFard = FARD.filter((p) => day.fard[p.id] && day.fard[p.id] !== 'missed').length;
   const sunnahToday = sunnahForDay({ weekday: date.getDay(), hijri: h });
   const doneSunnah = sunnahToday.filter((s) => day.sunnah[s.id]).length;
+  const st = streaks();
 
   let suggest = '';
   if (today) {
@@ -153,43 +240,52 @@ function viewToday({ params }) {
     </section>`;
   }
 
+  const ends = { fajr: `until ${fmtTime(t.sunrise)}`, dhuhr: `until ${fmtTime(t.asr)}`, asr: `until ${fmtTime(t.maghrib)}`, maghrib: `until ${fmtTime(t.isha)}`, isha: 'until Fajr', sunrise: 'Fajr ends' };
+  const row = (id, en, ar) => {
+    const isSunrise = id === 'sunrise';
+    const s = day.fard[id];
+    const isCur = curLabel && (curLabel === en || (isSunrise && ['Sunrise', 'Duha', 'Zawal'].includes(curLabel)));
+    const future = today && t[id] > now;
+    const markAttrs = `data-action="mark" data-prayer="${id}" data-key="${key}"`;
+    return `
+    <li class="prow ${isCur ? 'current' : ''} ${future ? 'future' : ''} ${isSunrise ? 'sunrise' : ''}">
+      <div class="p-icon">${ICON[id]}</div>
+      <div class="p-main" ${isSunrise ? '' : markAttrs}>
+        <div class="p-head"><span class="p-en">${en}</span><span class="ar">${ar}</span></div>
+        <div class="p-when"><strong>${fmtTime(t[id])}</strong> <span class="muted">· ${ends[id]}</span>${isCur ? ' <span class="now-pill">now</span>' : ''}</div>
+        ${s ? `<div class="p-status s-${s}">${STATUS[s].label}</div>` : ''}
+      </div>
+      ${isSunrise ? '<span></span>' : `<button class="tick ${s ? 't-' + s : ''}" ${markAttrs} aria-label="Mark ${en}">${s ? STATUS[s].icon : ''}</button>`}
+      ${sunnahChips(id, key, day)}
+    </li>`;
+  };
+
   return `
   <header class="top">
-    <div class="daynav">
-      <a class="navbtn" href="#/today?d=${dateKey(addDays(date, -1))}" aria-label="Previous day">‹</a>
-      <div class="grow center">
+    <div class="row between">
+      <div>
         <h1>${today ? 'Today' : date.toLocaleDateString([], { weekday: 'long' })}</h1>
-        <div class="muted small">${date.toLocaleDateString([], { weekday: today ? 'long' : undefined, day: 'numeric', month: 'long', year: 'numeric' })} · ${esc(h.label)}</div>
+        <div class="muted small">${date.toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' })} · ${esc(h.label)}</div>
       </div>
-      ${today ? '<span class="navbtn disabled"></span>' : `<a class="navbtn" href="#/today?d=${dateKey(addDays(date, 1))}" aria-label="Next day">›</a>`}
+      <a class="streak" href="#/more">🔥 ${st.cur ? `${st.cur} day streak` : 'Start your streak'}</a>
     </div>
-    ${!today ? `<a class="pill" href="#/today">Back to today</a>` : ''}
   </header>
+  ${weekStrip(key)}
+  ${!today ? '<a class="pill" href="#/today">‹ Back to today</a>' : ''}
 
-  ${today ? `
-  <section class="card next">
-    <div class="next-label">${np.key === 'sunrise' ? 'Sunrise' : 'Next'}${np.key !== 'sunrise' ? `: ${FARD.find((p) => p.id === np.key).en}${np.key === 'dhuhr' && friday ? ' (Jumu\'ah)' : ''}` : ''}</div>
-    <div class="next-time">${fmtTime(np.time)}</div>
-    <div class="next-count" id="countdown" data-target="${np.time.getTime()}">${fmtCountdown(np.time - now)}</div>
-    <div class="muted small">📍 ${esc(store.settings.city || 'My location')}</div>
-  </section>` : ''}
+  ${today ? timeCard(now) : ''}
 
   <section class="card">
     <div class="row between"><h2>Salah</h2><span class="badge">${doneFard}/5 prayed</span></div>
-    <ul class="prayers">
-      ${FARD.map((p, i) => {
-        const st = day.fard[p.id];
-        const future = today && t[p.id] > now;
-        const name = p.id === 'dhuhr' && friday ? 'Jumu\'ah' : p.en;
-        const row = `
-        <li class="prayer ${cur === p.id ? 'current' : ''} ${future ? 'future' : ''}" data-action="mark" data-prayer="${p.id}" data-key="${key}">
-          <div class="p-name"><span>${name}</span><span class="ar">${p.ar}</span></div>
-          <div class="p-time">${fmtTime(t[p.id])}</div>
-          <div class="status ${st ? 's-' + st : ''}">${st ? `${STATUS[st].icon} ${STATUS[st].label}` : future ? 'Upcoming' : 'Tap to mark'}</div>
-        </li>`;
-        return i === 0 ? row + `<li class="prayer sunrise"><div class="p-name"><span>Sunrise</span><span class="ar">الشروق</span></div><div class="p-time">${fmtTime(t.sunrise)}</div><div class="status muted">No salah until it rises</div></li>` : row;
-      }).join('')}
+    <ul class="prows">
+      ${row('fajr', 'Fajr', 'الفجر')}
+      ${row('sunrise', 'Sunrise', 'الشروق')}
+      ${row('dhuhr', friday ? "Jumu'ah" : 'Dhuhr', friday ? 'الجمعة' : 'الظهر')}
+      ${row('asr', 'Asr', 'العصر')}
+      ${row('maghrib', 'Maghrib', 'المغرب')}
+      ${row('isha', 'Isha', 'العشاء')}
     </ul>
+    <div class="muted small center hint">Tap the circle to mark a salah · tap a sunnah to tick it off</div>
     ${store.state.qada > 0 ? `<div class="qada-note">Qada to make up: <strong>${store.state.qada}</strong> · <a href="#/more">manage</a></div>` : ''}
   </section>
 
@@ -546,6 +642,7 @@ function render() {
   const name = VIEWS[r.parts[0]] ? r.parts[0] : 'today';
   $app.innerHTML = VIEWS[name](r);
   document.querySelectorAll('.tabbar a').forEach((a) => a.classList.toggle('active', a.dataset.tab === name));
+  document.querySelector('.wday.sel')?.scrollIntoView({ inline: 'center', block: 'nearest' });
   if (name === 'quran') hydrateQuran();
   if (name === 'duas') hydrateDhikr();
 }
@@ -558,13 +655,20 @@ function rerenderKeepScroll() {
 
 window.addEventListener('hashchange', () => { closeSheet(); render(); if (route().parts[0] !== 'quran') window.scrollTo(0, 0); });
 
-// countdown ticker
+// countdown ticker: updates every [data-countdown] and progress bar each second
 setInterval(() => {
-  const el = document.getElementById('countdown');
-  if (!el) return;
-  const ms = Number(el.dataset.target) - Date.now();
-  if (ms <= 0) { rerenderKeepScroll(); vibrate(200); return; }
-  el.textContent = fmtCountdown(ms);
+  const els = document.querySelectorAll('[data-countdown]');
+  if (!els.length) return;
+  const now = Date.now();
+  for (const el of els) {
+    const ms = Number(el.dataset.countdown) - now;
+    if (ms <= 0) { rerenderKeepScroll(); vibrate(200); return; }
+    el.textContent = fmtLeft(ms);
+  }
+  document.querySelectorAll('[data-progress-from]').forEach((b) => {
+    const a = Number(b.dataset.progressFrom), z = Number(b.dataset.progressTo);
+    b.style.width = Math.min(100, ((now - a) / (z - a)) * 100) + '%';
+  });
 }, 1000);
 
 // re-render when returning to the app (e.g. next day)
@@ -617,6 +721,14 @@ const ACTIONS = {
       const day = store.day(key);
       if (FARD.every((p) => day.fard[p.id] && day.fard[p.id] !== 'missed')) toast('All 5 prayers done. Alhamdulillah! 🤍');
     }
+  },
+  chip(el) {
+    const on = !store.day(el.dataset.key).sunnah[el.dataset.id];
+    store.toggleSunnah(el.dataset.key, el.dataset.id, on);
+    vibrate();
+    el.classList.toggle('on', on);
+    el.querySelector('.sc-box').textContent = on ? '✓' : '';
+    if (on) toast('✓ ' + (byId[el.dataset.id]?.title || 'Done'));
   },
   'sunnah-done'(el) {
     store.toggleSunnah(el.dataset.key, el.dataset.id, true);
