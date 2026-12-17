@@ -1,8 +1,8 @@
 // Offline support: app shell is precached; Qur'an API + fonts are cached as they're used.
-const VERSION = 'salah-v2';
+const VERSION = 'salah-v3';
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './css/styles.css',
-  './js/app.js', './js/praytimes.js', './js/store.js', './js/sunnah.js', './js/adhkar.js', './js/quran.js', './js/util.js',
+  './js/app.js', './js/athan.js', './js/praytimes.js', './js/store.js', './js/sunnah.js', './js/adhkar.js', './js/quran.js', './js/util.js',
   './icons/icon.svg', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png',
 ];
 const RUNTIME = 'salah-runtime';

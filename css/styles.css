@@ -284,3 +284,6 @@ details summary { cursor: pointer; font-size: .9rem; color: var(--brand-2); font
 .schip:active { transform: scale(.96); }
 .hint { margin-top: 10px; }
 .tc-foot span:last-child { white-space: nowrap; }
+.athan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; margin-top: 10px; font-size: .82rem; font-weight: 600; }
+.athan-grid .input { margin-top: 4px; padding: 10px; }
+#athan-status { line-height: 1.9; }

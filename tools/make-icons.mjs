@@ -49,3 +49,9 @@ writeFileSync(new URL('icon-192.png', out), render(192));
 writeFileSync(new URL('icon-512.png', out), render(512));
 writeFileSync(new URL('icon-maskable-512.png', out), render(512, { maskable: true }));
 console.log('icons written');
+
+// Android app icon source (used by @capacitor/assets in the APK build)
+try {
+  writeFileSync(new URL('../android-app/assets/icon-only.png', import.meta.url), render(1024, { maskable: true }));
+  console.log('android icon written');
+} catch { /* android-app folder not present */ }

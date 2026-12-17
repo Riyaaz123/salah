@@ -3,6 +3,7 @@ import { store, dateKey, save as saveNow } from './store.js';
 import { sunnahForDay, recommend, byId } from './sunnah.js';
 import { CATEGORIES } from './adhkar.js';
 import * as Q from './quran.js';
+import * as Athan from './athan.js';
 import { esc, fmtTime, hijri, toast, vibrate } from './util.js';
 
 const $app = document.getElementById('app');
@@ -572,6 +573,8 @@ function viewMore() {
     <p class="muted small center">Marking a prayer as "Missed" adds 1. Tap − each time you make one up.</p>
   </section>
 
+  ${athanCard()}
+
   <section class="card">
     <h2>📍 Location</h2>
     <p>${hasLocation() ? `<strong>${esc(s.city || 'My location')}</strong> <span class="muted small">(${(+s.lat).toFixed(3)}, ${(+s.lng).toFixed(3)})</span>` : '<span class="muted">Not set</span>'}</p>
@@ -634,6 +637,60 @@ function viewMore() {
   <div class="center"><button class="btn small danger" data-action="reset">Erase all data</button></div>`;
 }
 
+// ---------- athaan settings ----------
+function athanCard() {
+  const a = Athan.athanSettings();
+  if (!Athan.isNative()) {
+    return `
+  <section class="card">
+    <h2>🔔 Athaan & notifications</h2>
+    <p class="small">Phones only let <strong>installed apps</strong> play the athaan when the screen is off or the app is closed.
+    Install the <strong>Salah Android app</strong> to get athaan alarms at every prayer time. Everything else works the same.</p>
+  </section>`;
+  }
+  const opt = (v, cur, label) => `<option value="${v}" ${cur === v ? 'selected' : ''}>${label}</option>`;
+  return `
+  <section class="card">
+    <h2>🔔 Athaan & notifications</h2>
+    <div id="athan-status" class="small muted">Checking permissions…</div>
+    <div class="athan-grid">
+      ${FARD.map((p) => `
+        <label>${p.en}
+          <select class="input" data-change="athan" data-key="${p.id}">
+            ${opt('athan', a[p.id], '🔊 Athaan')}${opt('notify', a[p.id], '🔔 Notification')}${opt('off', a[p.id], '🔕 Off')}
+          </select>
+        </label>`).join('')}
+      <label>Reminder before
+        <select class="input" data-change="athan" data-key="reminder" data-num="1">
+          ${[0, 5, 10, 15, 20, 30].map((m) => opt(m, a.reminder, m ? m + ' min before' : 'No reminder')).join('')}
+        </select>
+      </label>
+    </div>
+    <div class="row gap wrap" style="margin-top:10px">
+      <button class="btn small" data-action="athan-test">▶ Test athaan</button>
+      <button class="btn small" data-action="athan-test-fajr">▶ Test Fajr athaan</button>
+    </div>
+    <p class="muted small">Tip: on Samsung, go to Settings → Apps → Salah → Battery and choose <strong>Unrestricted</strong> so alarms are never delayed. Swipe the notification away to stop the athaan.</p>
+  </section>`;
+}
+
+async function hydrateAthan() {
+  const el = document.getElementById('athan-status');
+  if (!el) return;
+  const st = await Athan.status();
+  const bits = [];
+  if (st.display !== 'granted') bits.push('⚠️ Notifications are blocked. <button class="btn tiny primary" data-action="athan-perm">Allow notifications</button>');
+  if (st.exact === 'denied') bits.push('⚠️ Exact alarms are off, so athaan may come late. <button class="btn tiny primary" data-action="athan-exact">Turn on</button>');
+  if (!bits.length) bits.push(`✅ Alarms active: ${st.pending} scheduled for the next 2 weeks.`);
+  el.innerHTML = bits.join('<br>');
+}
+
+let athanTimer;
+function scheduleAthan() {
+  clearTimeout(athanTimer);
+  athanTimer = setTimeout(() => Athan.reschedule().then(hydrateAthan), 800);
+}
+
 // ---------- render ----------
 const VIEWS = { today: viewToday, sunnah: viewSunnah, duas: viewDuas, quran: viewQuran, more: viewMore };
 
@@ -644,6 +701,7 @@ function render() {
   document.querySelectorAll('.tabbar a').forEach((a) => a.classList.toggle('active', a.dataset.tab === name));
   document.querySelector('.wday.sel')?.scrollIntoView({ inline: 'center', block: 'nearest' });
   if (name === 'quran') hydrateQuran();
+  if (name === 'more') hydrateAthan();
   if (name === 'duas') hydrateDhikr();
 }
 
@@ -672,12 +730,13 @@ setInterval(() => {
 }, 1000);
 
 // re-render when returning to the app (e.g. next day)
-document.addEventListener('visibilitychange', () => { if (!document.hidden && !$sheet.classList.contains('open')) rerenderKeepScroll(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { scheduleAthan(); if (!$sheet.classList.contains('open')) rerenderKeepScroll(); } });
 
 // ---------- actions ----------
 function setCity(i) {
   const [city, lat, lng] = CITIES[i];
   store.updateSettings({ city, lat, lng });
+  scheduleAthan();
   toast(`Location set to ${city}`);
   rerenderKeepScroll();
 }
@@ -693,6 +752,7 @@ const ACTIONS = {
         let best = null, bestD = Infinity;
         for (const [n, la, ln] of CITIES) { const d = Math.hypot(la - lat, (ln - lng) * Math.cos((lat * Math.PI) / 180)); if (d < bestD) { bestD = d; best = n; } }
         store.updateSettings({ lat, lng, city: bestD < 0.5 ? `Near ${best}` : 'My location' });
+        scheduleAthan();
         toast('Location saved');
         rerenderKeepScroll();
       },
@@ -722,6 +782,10 @@ const ACTIONS = {
       if (FARD.every((p) => day.fard[p.id] && day.fard[p.id] !== 'missed')) toast('All 5 prayers done. Alhamdulillah! 🤍');
     }
   },
+  async 'athan-perm'() { await Athan.requestPermission(); scheduleAthan(); hydrateAthan(); },
+  async 'athan-exact'() { await Athan.openExactAlarmSettings(); },
+  async 'athan-test'() { await Athan.test('athan'); toast('Athaan will play in 5 seconds…'); },
+  async 'athan-test-fajr'() { await Athan.test('fajr'); toast('Fajr athaan will play in 5 seconds…'); },
   chip(el) {
     const on = !store.day(el.dataset.key).sunnah[el.dataset.id];
     store.toggleSunnah(el.dataset.key, el.dataset.id, on);
@@ -802,19 +866,25 @@ document.addEventListener('change', async (e) => {
   if (!kind) return;
   if (kind === 'city' && el.value !== '') setCity(Number(el.value));
   if (kind === 'sunnah') { store.toggleSunnah(el.dataset.key, el.dataset.id, el.checked); vibrate(); rerenderKeepScroll(); }
+  if (kind === 'athan') {
+    Athan.athanSettings()[el.dataset.key] = el.dataset.num ? Number(el.value) : el.value;
+    saveNow(); toast('Saved'); scheduleAthan();
+  }
   if (kind === 'setting') {
+    scheduleAthan();
     const v = el.dataset.bool ? el.checked : el.dataset.num ? Number(el.value) : el.value;
     store.updateSettings({ [el.dataset.key]: v });
     toast('Saved'); rerenderKeepScroll();
   }
   if (kind === 'adjust') {
+    scheduleAthan();
     store.settings.adjust[el.dataset.key] = Number(el.value) || 0;
     saveNow(); toast('Saved');
   }
   if (kind === 'import') {
     const file = el.files[0];
     if (!file) return;
-    try { store.importJSON(await file.text()); toast('Backup restored'); render(); }
+    try { store.importJSON(await file.text()); toast('Backup restored'); render(); scheduleAthan(); }
     catch (err) { toast(`Import failed: ${err.message}`); }
   }
 });
@@ -839,4 +909,5 @@ document.addEventListener('submit', (e) => {
 
 // ---------- boot ----------
 render();
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+if (Athan.isNative()) Athan.requestPermission().then(scheduleAthan);
+if ('serviceWorker' in navigator && !Athan.isNative()) navigator.serviceWorker.register('./sw.js').catch(() => {});
