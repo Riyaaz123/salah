@@ -671,6 +671,7 @@ function athanCard() {
       <button class="btn small" data-action="athan-test-fajr">▶ Test Fajr athaan</button>
     </div>
     <p class="muted small">Tip: on Samsung, go to Settings → Apps → Salah → Battery and choose <strong>Unrestricted</strong> so alarms are never delayed. Swipe the notification away to stop the athaan.</p>
+    <p class="muted small">Athaan recording: Masjid al-Haram, Makkah, recorded by Seyfula Islam (<a href="https://commons.wikimedia.org/wiki/File:Adhan,_Great_Mosque_of_Mecca_-_Jan_21,_2013.webm" target="_blank" rel="noopener">Wikimedia Commons</a>, CC BY 3.0).</p>
   </section>`;
 }
 
