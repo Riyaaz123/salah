@@ -25,7 +25,7 @@ const gcd = (x, y) => (y ? gcd(y, x % y) : x);
 let stride = Math.round(N * 0.381966); // golden-ratio step spreads neighbours apart
 while (gcd(stride, N) !== 1) stride++;
 const start = items.findIndex((x) => x.ref === '2:152');
-writeFileSync(new URL('data/quran/short.json', root), JSON.stringify({ stride, offset: start, items }));
+writeFileSync(new URL('data/quran/short.json', root), JSON.stringify({ slotHours: 24, stride, offset: start, items }));
 const long = items.filter((x) => x.en.length > 160 || x.ar.length > 170);
 console.log(`${N} ayahs, stride ${stride}, start ${items[start].ref}. Longest en ${Math.max(...items.map((x) => x.en.length))}, ar ${Math.max(...items.map((x) => x.ar.length))}`);
 for (const x of long) console.log('  long:', x.ref, x.en.length, x.ar.length, x.en);

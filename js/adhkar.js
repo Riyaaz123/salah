@@ -100,10 +100,10 @@ const morningEvening = (m) => [
 ];
 
 export const CATEGORIES = [
-  { id: 'morning', title: 'Morning adhkar', subtitle: 'After Fajr until mid-morning', icon: '🌅', sunnahId: 'adhkar_morning', items: morningEvening(true) },
-  { id: 'evening', title: 'Evening adhkar', subtitle: 'After Asr until Maghrib (or later)', icon: '🌇', sunnahId: 'adhkar_evening', items: morningEvening(false) },
+  { id: 'morning', title: 'Morning adhkar', subtitle: 'After Fajr until mid-morning', icon: '🌅', items: morningEvening(true) },
+  { id: 'evening', title: 'Evening adhkar', subtitle: 'After Asr until Maghrib (or later)', icon: '🌇', items: morningEvening(false) },
   {
-    id: 'after-salah', title: 'After salah', subtitle: 'Following every fard prayer', icon: '🕌', sunnahId: 'adhkar_salah',
+    id: 'after-salah', title: 'After salah', subtitle: 'Following every fard prayer', icon: '🕌',
     items: [
       { id: 'istighfar3', arabic: 'أَسْتَغْفِرُ اللَّهَ', translit: 'Astaghfirullah.', en: 'I seek Allah\'s forgiveness.', count: 3, ref: 'Muslim 591' },
       { id: 'antassalam', arabic: 'اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ', translit: 'Allahumma antas-salam wa minkas-salam, tabarakta ya dhal-jalali wal-ikram.', en: 'O Allah, You are Peace and from You is peace. Blessed are You, O Possessor of majesty and honour.', count: 1, ref: 'Muslim 591' },

@@ -28,7 +28,8 @@ function load() {
     return {
       ...structuredClone(DEFAULTS),
       ...raw,
-      settings: { ...DEFAULTS.settings, ...raw.settings, adjust: { ...DEFAULTS.settings.adjust, ...(raw.settings?.adjust || {}) } },
+      // asr is always Shafi'i (standard): the app follows the Shafi'i madhab
+      settings: { ...DEFAULTS.settings, ...raw.settings, asr: 'standard', adjust: { ...DEFAULTS.settings.adjust, ...(raw.settings?.adjust || {}) } },
       quran: { ...DEFAULTS.quran, ...raw.quran },
     };
   } catch {

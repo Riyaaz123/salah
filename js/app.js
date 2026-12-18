@@ -117,14 +117,24 @@ function locationCard() {
 }
 
 // Sunnah attached to each prayer (from the app's own sunnah guide in sunnah.js)
-const PRAYER_SUNNAH = {
-  fajr: [['Before', [['fajr_before', '2', 'Sunnah']]], ['After', [['adhkar_morning', '', 'Morning adhkar']]]],
-  sunrise: [['After', [['duha', '2+', 'Duha']]]],
-  dhuhr: [['Before', [['dhuhr_before', '4', 'Sunnah']]], ['After', [['dhuhr_after', '2', 'Sunnah']]]],
-  asr: [['After', [['adhkar_evening', '', 'Evening adhkar']]]],
-  maghrib: [['After', [['maghrib_after', '2', 'Sunnah']]]],
-  isha: [['After', [['isha_after', '2', 'Sunnah'], ['witr', '', 'Witr']]], ['Night', [['tahajjud', '', 'Tahajjud']]]],
-};
+// Sunnah mu'akkadah chips under each prayer (Shafi'i madhab). Asr has no emphasised rawatib.
+function prayerSunnah(id, date) {
+  const fri = date.getDay() === 5;
+  const ramadan = hijri(date, store.settings.hijriOffset).month === 9;
+  switch (id) {
+    case 'fajr': return [['Before', [['fajr_before', '2', 'Sunnah']]]];
+    case 'sunrise': return [['After', [['duha', '2–8', 'Duha']]]];
+    case 'dhuhr': return fri
+      ? [['Before', [['jumuah_before', '2', 'Sunnah']]], ['After', [['jumuah_after', '2', 'Sunnah']]]]
+      : [['Before', [['dhuhr_before', '2', 'Sunnah']]], ['After', [['dhuhr_after', '2', 'Sunnah']]]];
+    case 'maghrib': return [['After', [['maghrib_after', '2', 'Sunnah']]]];
+    case 'isha': return [
+      ['After', [['isha_after', '2', 'Sunnah'], ...(ramadan ? [['tarawih', '20', 'Tarawih']] : []), ['witr', '1–11', 'Witr']]],
+      ['Night', [['tahajjud', '', 'Tahajjud']]],
+    ];
+    default: return [];
+  }
+}
 const ICON = { fajr: '🌄', sunrise: '🌅', dhuhr: '☀️', asr: '🌤️', maghrib: '🌇', isha: '🌙' };
 
 function fmtLeft(ms) {
@@ -194,7 +204,7 @@ function weekStrip(selectedKey) {
 }
 
 function sunnahChips(id, key, day) {
-  const groups = PRAYER_SUNNAH[id] || [];
+  const groups = prayerSunnah(id, parseKey(key));
   if (!groups.length) return '';
   const chip = ([sid, n, txt]) => {
     const on = !!day.sunnah[sid];
@@ -320,7 +330,7 @@ function viewSunnah({ params }) {
     </div>
   </header>
   <section class="card">
-    <div class="row between"><strong>${done} of ${items.length} done</strong><span class="muted small">"The most beloved deeds are the consistent ones, even if small." Bukhari 6464</span></div>
+    <div class="row between"><strong>${done} of ${items.length} done</strong><span class="muted small">Sunnah mu'akkadah · Shafi'i madhab</span></div>
     <div class="progress"><div style="width:${(done / items.length) * 100}%"></div></div>
   </section>
   ${groups.map((g) => `
@@ -594,12 +604,7 @@ function viewMore() {
         ${Object.entries(METHODS).map(([k, m]) => `<option value="${k}" ${s.method === k ? 'selected' : ''}>${esc(m.name)}</option>`).join('')}
       </select>
     </label>
-    <label class="field">Asr
-      <select class="input" data-change="setting" data-key="asr">
-        <option value="standard" ${s.asr === 'standard' ? 'selected' : ''}>Shafi'i, Maliki, Hanbali (standard)</option>
-        <option value="hanafi" ${s.asr === 'hanafi' ? 'selected' : ''}>Hanafi</option>
-      </select>
-    </label>
+    <p class="muted small">Madhab: <strong>Shafi'i</strong>. Asr begins when an object's shadow equals its length (plus the noon shadow).</p>
     <details>
       <summary>Fine-tune minutes (match your masjid's timetable)</summary>
       <div class="adjust">
@@ -647,10 +652,10 @@ async function hydrateAyah() {
   try {
     const x = await Q.ayahAt(new Date());
     el.innerHTML = `
-      <div class="row between"><h2>📖 Ayah for now</h2><a class="badge link" href="#/quran/${x.s}/${x.a}">${esc(x.surah)} ${esc(x.ref)}</a></div>
+      <div class="row between"><h2>📖 ${x.daily ? 'Ayah of the day' : 'Ayah for now'}</h2><a class="badge link" href="#/quran/${x.s}/${x.a}">${esc(x.surah)} ${esc(x.ref)}</a></div>
       <div class="arabic quran">${esc(x.ar)}</div>
       ${store.settings.showTranslation ? `<div class="en">${esc(x.en)}</div>` : ''}
-      <div class="row between ayah-foot"><span class="muted small">Next ayah at ${fmtTime(x.nextAt)}${Athan.isNative() ? ' · also on your home-screen widget' : ''}</span><a class="btn small" href="#/quran/${x.s}/${x.a}">Read in context ›</a></div>`;
+      <div class="row between ayah-foot"><span class="muted small">${x.daily ? 'A new ayah every day' : `Next ayah at ${fmtTime(x.nextAt)}`}${Athan.isNative() ? ' · also on your home-screen widget' : ''}</span><a class="btn small" href="#/quran/${x.s}/${x.a}">Read in context ›</a></div>`;
   } catch {
     el.remove();
   }
@@ -857,11 +862,10 @@ const ACTIONS = {
   'last-read'(el) {
     const s = Number(el.dataset.s), a = Number(el.dataset.a);
     Object.assign(store.state.quran, { lastSurah: s, lastAyah: a });
-    store.toggleSunnah(dateKey(), 'quran', true);
     document.querySelectorAll('.ayah.last').forEach((x) => { x.classList.remove('last'); const b = x.querySelector('[data-action="last-read"]'); b.classList.remove('primary'); b.textContent = '📍 Mark read here'; });
     el.closest('.ayah').classList.add('last');
     el.classList.add('primary'); el.textContent = '📍 Last read';
-    toast('Saved. Qur\'an reading marked for today ✓');
+    toast('Saved your place ✓');
   },
   bookmark(el) {
     const s = Number(el.dataset.s), a = Number(el.dataset.a);

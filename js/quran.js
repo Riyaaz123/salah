@@ -63,24 +63,23 @@ export async function passage(ref) {
 }
 
 // ---- short-ayah rotation (same formula as the Android widget) ----
-// data/quran/short.json: hand-picked short ayahs (tools/short-ayahs.txt). A new one every 3 hours.
+// data/quran/short.json: hand-picked short ayahs (tools/short-ayahs.txt). A new one every slotHours (24 = daily).
 // Slot k shows item (k * stride + offset) mod N; stride is coprime with N, so every ayah
 // appears once before any repeats.
-export const SLOT_HOURS = 3;
-
-/** Local-time 3-hour slot number. */
-export function slotFor(date = new Date()) {
+/** Local-time slot number (slotHours long; 24 = one per calendar day). */
+export function slotFor(date = new Date(), hours = 24) {
   const localMs = date.getTime() - date.getTimezoneOffset() * 60000;
-  return Math.floor(localMs / (SLOT_HOURS * 3600000));
+  return Math.floor(localMs / (hours * 3600000));
 }
 
 /** The ayah for a time: { s, a, ref, surah, ar, en, nextAt }. */
 export async function ayahAt(date = new Date()) {
   const d = await getJSON('short.json');
   const N = d.items.length;
-  const slot = slotFor(date);
+  const hours = d.slotHours || 24;
+  const slot = slotFor(date, hours);
   const x = d.items[(((slot * d.stride + d.offset) % N) + N) % N];
-  const nextLocal = (slot + 1) * SLOT_HOURS * 3600000;
+  const nextLocal = (slot + 1) * hours * 3600000;
   const nextAt = new Date(nextLocal + new Date(nextLocal).getTimezoneOffset() * 60000);
-  return { s: x.s, a: x.a, ref: x.ref, surah: x.surah, ar: x.ar, en: x.en, nextAt };
+  return { s: x.s, a: x.a, ref: x.ref, surah: x.surah, ar: x.ar, en: x.en, nextAt, daily: hours === 24 };
 }
