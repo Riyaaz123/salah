@@ -76,7 +76,8 @@ const chunk = (type, data) => { const len = Buffer.alloc(4); len.writeUInt32BE(d
  * full: true = square full-bleed background (maskable / Android, the OS applies its own shape).
  * scale: how much of the tile the 100x100 artwork occupies (smaller keeps it inside safe zones).
  */
-function render(size, { full = false, scale = 1 } = {}) {
+// layer: 'all' = tile + art, 'fg' = art only on transparent, 'bg' = tile only.
+function render(size, { full = false, scale = 1, layer = 'all' } = {}) {
   const S = 4;
   const raw = Buffer.alloc(size * (size * 4 + 1));
   for (let py = 0; py < size; py++) {
@@ -89,9 +90,12 @@ function render(size, { full = false, scale = 1 } = {}) {
         if (!full && Math.hypot(dx, dy) > rr) continue;
         const t = (x + y) / 2;
         const bgc = bgA.map((v, i) => v + (bgB[i] - v) * t);
-        let col = bgc;
-        const ax = ((x - 0.5) / scale + 0.5) * 100, ay = ((y - 0.5) / scale + 0.5) * 100;
-        for (const s of SCENE) if (inside(s, ax, ay)) col = s.fill === 'bg' ? bgc : gold;
+        let col = layer === 'fg' ? null : bgc;
+        if (layer !== 'bg') {
+          const ax = ((x - 0.5) / scale + 0.5) * 100, ay = ((y - 0.5) / scale + 0.5) * 100;
+          for (const s of SCENE) if (inside(s, ax, ay)) col = s.fill === 'bg' ? (layer === 'fg' ? null : bgc) : gold;
+        }
+        if (!col) continue; // transparent sample
         acc[0] += col[0]; acc[1] += col[1]; acc[2] += col[2]; acc[3] += 255;
       }
       const o = py * (size * 4 + 1) + 1 + px * 4, n = S * S, a = acc[3] / n;
@@ -102,17 +106,25 @@ function render(size, { full = false, scale = 1 } = {}) {
   return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ihdr), chunk('IDAT', deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]);
 }
 
-const out = new URL('../icons/', import.meta.url);
-writeFileSync(new URL('icon.svg', out), svg());
-writeFileSync(new URL('icon-180.png', out), render(180, { full: true, scale: 0.92 })); // iOS rounds it itself
-writeFileSync(new URL('icon-192.png', out), render(192));
-writeFileSync(new URL('icon-512.png', out), render(512));
-writeFileSync(new URL('icon-maskable-512.png', out), render(512, { full: true, scale: 0.78 })); // inside the 80% safe circle
-console.log('icons written');
+const androidOnly = process.argv.includes('--android');
+if (!androidOnly) {
+  const out = new URL('../icons/', import.meta.url);
+  writeFileSync(new URL('icon.svg', out), svg());
+  writeFileSync(new URL('icon-180.png', out), render(180, { full: true, scale: 0.92 })); // iOS rounds it itself
+  writeFileSync(new URL('icon-192.png', out), render(192));
+  writeFileSync(new URL('icon-512.png', out), render(512));
+  writeFileSync(new URL('icon-maskable-512.png', out), render(512, { full: true, scale: 0.78 })); // inside the 80% safe circle
+  console.log('icons written');
+}
 
-// Android launcher icon source (@capacitor/assets makes the adaptive icons from it).
-// @capacitor/assets adds its own safe-zone padding when it makes the adaptive icon, so the art fills most of it.
+// Android launcher icon sources for @capacitor/assets.
+// icon-only.png -> legacy icons (old Android, padded by the tool). icon-foreground.png + icon-background.png
+// -> the adaptive icon modern Android actually shows; without them the template's Capacitor logo stays.
+// Adaptive layers are 108dp with only the middle ~66dp always visible, so the masjid is kept inside that.
 try {
-  writeFileSync(new URL('../android-app/assets/icon-only.png', import.meta.url), render(1024, { full: true, scale: 0.96 }));
-  console.log('android icon written');
-} catch { /* android-app folder not present */ }
+  const dir = new URL('../android-app/assets/', import.meta.url);
+  writeFileSync(new URL('icon-only.png', dir), render(1024, { full: true, scale: 0.96 }));
+  writeFileSync(new URL('icon-foreground.png', dir), render(1024, { full: true, scale: 0.68, layer: 'fg' }));
+  writeFileSync(new URL('icon-background.png', dir), render(1024, { full: true, layer: 'bg' }));
+  console.log('android icons written');
+} catch (e) { console.log('android icons skipped:', e.message); }
