@@ -3,6 +3,7 @@ import { store, dateKey, save as saveNow, qadaSummary } from './store.js';
 import { sunnahForDay, recommend, byId } from './sunnah.js';
 import { CATEGORIES } from './adhkar.js';
 import { SLOTS, GRADE, activeSlots, upcomingSlot } from './surahs.js';
+import { LIFE } from './life.js';
 import * as Q from './quran.js';
 import * as Athan from './athan.js';
 import { esc, fmtTime, hijri, toast, vibrate } from './util.js';
@@ -302,6 +303,7 @@ function viewToday({ params }) {
   </section>
 
   <section class="card ayah-card" id="ayah-card" data-key="${key}"></section>
+  <section class="card hadith-card" id="hadith-card"></section>
 
   ${today ? readNowCard(now) : ''}
 
@@ -313,7 +315,9 @@ function viewToday({ params }) {
   </section>`;
 }
 
-function viewSunnah({ params }) {
+function viewSunnah({ params, parts }) {
+  if (parts[1] === 'life') return viewLife();
+  if (parts[1] === 'hadith') return viewHadithList();
   const key = params.d || dateKey();
   const date = parseKey(key);
   const day = store.day(key);
@@ -336,6 +340,8 @@ function viewSunnah({ params }) {
     <div class="row between"><strong>${done} of ${items.length} done</strong><span class="muted small">Sunnah mu'akkadah · Shafi'i madhab</span></div>
     <div class="progress"><div style="width:${(done / items.length) * 100}%"></div></div>
   </section>
+  <a class="card continue" href="#/sunnah/life"><span>🌿 Sunnah of daily life</span><strong>How the Prophet ﷺ woke, ate, dressed, slept and treated people ›</strong></a>
+  <section class="card hadith-card" id="hadith-card"></section>
   ${groups.map((g) => `
     <section class="card">
       <h2>${esc(g)}</h2>
@@ -887,6 +893,70 @@ async function hydrateAyah() {
   }
 }
 
+// ---------- hadith of the day & daily-life sunnah ----------
+// Same daily rotation as the widget (which alternates ayah and hadith every 3 hours).
+function hadithBlock(x) {
+  return `
+      <div class="arabic">${esc(x.ar)}</div>
+      <div class="en">“${esc(x.en)}”</div>
+      <div class="muted small">The Prophet ﷺ · <span class="ref">${esc(x.ref)}</span></div>`;
+}
+
+async function hydrateHadith() {
+  const el = document.getElementById('hadith-card');
+  if (!el) return;
+  try {
+    const x = await Q.hadithAt(new Date());
+    el.innerHTML = `
+      <div class="row between"><h2>📜 Hadith of the day</h2><a class="badge link" href="#/sunnah/hadith">All hadith ›</a></div>
+      ${hadithBlock(x)}
+      <div class="muted small ayah-foot">A new hadith every day${Athan.isNative() ? ' · also on your home-screen widget' : ''}</div>`;
+  } catch {
+    el.remove();
+  }
+}
+
+function viewHadithList() {
+  setTimeout(async () => {
+    const el = document.getElementById('hadith-list');
+    if (!el) return;
+    try {
+      const [d, today] = await Promise.all([Q.hadithAll(), Q.hadithAt(new Date())]);
+      el.innerHTML = d.items.map((x, i) => `
+        <section class="card hadith-card${i === today.i ? ' today' : ''}" id="h${i}">
+          ${i === today.i ? '<span class="badge">Today</span>' : ''}${hadithBlock(x)}
+        </section>`).join('');
+      document.getElementById(`h${today.i}`)?.scrollIntoView({ block: 'start' });
+    } catch {
+      el.innerHTML = '<p class="muted center pad">Couldn\'t load the hadith. Check your connection.</p>';
+    }
+  });
+  return `
+  <header class="top"><a class="back" href="#/sunnah">‹ Sunnah</a><h1>📜 Hadith</h1>
+    <div class="muted small">Short sayings of the Prophet ﷺ from Sahih al-Bukhari and Sahih Muslim. One a day, every one before any repeats.</div></header>
+  <div id="hadith-list"><p class="muted center pad">Loading…</p></div>`;
+}
+
+function viewLife() {
+  const lifeItem = (x) => `
+    <div class="life">
+      <div class="r-title">${esc(x.t)}</div>
+      <div class="r-why">${esc(x.d)}</div>
+      ${x.ar ? `<div class="arabic">${esc(x.ar)}</div>` : ''}
+      ${x.en ? `<div class="en small">${esc(x.en)}</div>` : ''}
+      <span class="ref">${esc(x.ref)}</span>
+    </div>`;
+  return `
+  <header class="top"><a class="back" href="#/sunnah">‹ Sunnah</a><h1>🌿 Sunnah of daily life</h1>
+    <div class="muted small">What the Prophet ﷺ did through his day, from authentic hadith. Follow what you can; every one is a reward.</div></header>
+  <div class="chips life-nav">${LIFE.map((s) => `<button class="chip" data-action="jump" data-id="life-${s.id}">${s.icon} ${esc(s.title)}</button>`).join('')}</div>
+  ${LIFE.map((s) => `
+    <section class="card" id="life-${s.id}">
+      <h2>${s.icon} ${esc(s.title)}</h2>
+      ${s.items.map(lifeItem).join('')}
+    </section>`).join('')}`;
+}
+
 // ---------- athaan settings ----------
 function athanCard() {
   const a = Athan.athanSettings();
@@ -968,6 +1038,7 @@ function render() {
   if (name === 'quran') hydrateQuran();
   if (name === 'settings') hydrateAthan();
   if (name === 'today') hydrateAyah();
+  if (name === 'today' || name === 'sunnah') hydrateHadith();
   if (name === 'duas') hydrateDhikr();
 }
 
@@ -1061,6 +1132,7 @@ const ACTIONS = {
     el.querySelector('.sc-box').textContent = on ? '✓' : '';
     if (on) toast('✓ ' + (byId[el.dataset.id]?.title || 'Done'));
   },
+  jump(el) { document.getElementById(el.dataset.id)?.scrollIntoView({ block: 'start' }); },
   'read-toggle'(el) {
     const on = store.toggleRead(el.dataset.key, el.dataset.id);
     vibrate();

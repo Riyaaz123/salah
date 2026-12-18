@@ -352,3 +352,15 @@ details summary { cursor: pointer; font-size: .9rem; color: var(--brand-2); font
 .virtues p { margin: 0 0 10px; line-height: 1.5; font-size: .92rem; }
 .virtues p:last-child { margin-bottom: 0; }
 .virtues .ref { white-space: normal; }
+
+/* hadith & daily-life sunnah */
+.hadith-card .arabic { font-size: 1.35rem; line-height: 2; margin: 4px 0 6px; }
+.hadith-card .en { font-size: .95rem; margin-bottom: 6px; }
+.hadith-card.today { border: 1px solid var(--gold); }
+.life { padding: 12px 0; border-top: 1px solid var(--line); }
+.card h2 + .life { border-top: 0; padding-top: 4px; }
+.life .arabic { font-size: 1.35rem; line-height: 2; margin: 6px 0 2px; }
+.life .en { margin-bottom: 4px; }
+.life-nav { flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.life-nav .chip { padding: 6px 10px; font: inherit; font-size: .82rem; border: 0; cursor: pointer; }
+section[id^="life-"] { scroll-margin-top: 12px; }

@@ -94,3 +94,18 @@ export async function ayahAt(date = new Date()) {
   const nextAt = new Date(nextLocal + new Date(nextLocal).getTimezoneOffset() * 60000);
   return { s: x.s, a: x.a, ref: x.ref, surah: x.surah, ar: x.ar, en: x.en, nextAt, daily: hours === 24 };
 }
+
+// ---- hadith of the day (data/hadith/short.json, hand-picked short sahih hadith) ----
+// Same rotation formula as the ayahs; the Android widget alternates between the two every 3 hours.
+export async function hadithAll() {
+  return getJSON('../hadith/short.json');
+}
+
+/** The hadith for a time: { ref, en, ar, i }. */
+export async function hadithAt(date = new Date()) {
+  const d = await hadithAll();
+  const N = d.items.length;
+  const slot = slotFor(date, d.slotHours || 24);
+  const i = (((slot * d.stride + d.offset) % N) + N) % N;
+  return { ...d.items[i], i };
+}
