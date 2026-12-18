@@ -290,6 +290,8 @@ function viewToday({ params }) {
     ${store.state.qada > 0 ? `<div class="qada-note">Qada to make up: <strong>${store.state.qada}</strong> · <a href="#/more">manage</a></div>` : ''}
   </section>
 
+  <section class="card ayah-card" id="ayah-card" data-key="${key}"></section>
+
   ${suggest}
 
   <section class="card">
@@ -637,6 +639,33 @@ function viewMore() {
   <div class="center"><button class="btn small danger" data-action="reset">Erase all data</button></div>`;
 }
 
+// ---------- ayah of the day ----------
+// Same rotation as the Android home-screen widget: index = days since 1970 (local date) mod list length.
+let dailyAyahs = null;
+async function loadDailyAyahs() {
+  if (!dailyAyahs) dailyAyahs = fetch('./data/daily-ayahs.json').then((r) => r.json()).then((j) => j.ayahs).catch((e) => { dailyAyahs = null; throw e; });
+  return dailyAyahs;
+}
+function ayahIndexFor(date, n) {
+  const days = Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000);
+  return ((days % n) + n) % n;
+}
+async function hydrateAyah() {
+  const el = document.getElementById('ayah-card');
+  if (!el) return;
+  try {
+    const list = await loadDailyAyahs();
+    const x = list[ayahIndexFor(parseKey(el.dataset.key), list.length)];
+    el.innerHTML = `
+      <div class="row between"><h2>📖 Ayah of the day</h2><a class="badge link" href="#/quran/${x.s}/${x.a}">${esc(x.surah)} ${esc(x.ref)}</a></div>
+      <div class="arabic quran">${esc(x.ar)}</div>
+      ${store.settings.showTranslation ? `<div class="en">${esc(x.en)}</div>` : ''}
+      <div class="row between ayah-foot"><span class="muted small">A new ayah every day${Athan.isNative() ? ' · also on your home-screen widget' : ''}</span><a class="btn small" href="#/quran/${x.s}/${x.a}">Read in context ›</a></div>`;
+  } catch {
+    el.remove();
+  }
+}
+
 // ---------- athaan settings ----------
 function athanCard() {
   const a = Athan.athanSettings();
@@ -712,6 +741,7 @@ function render() {
   document.querySelector('.wday.sel')?.scrollIntoView({ inline: 'center', block: 'nearest' });
   if (name === 'quran') hydrateQuran();
   if (name === 'more') hydrateAthan();
+  if (name === 'today') hydrateAyah();
   if (name === 'duas') hydrateDhikr();
 }
 

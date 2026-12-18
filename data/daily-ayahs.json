@@ -1,0 +1,878 @@
+{
+ "source": "Arabic: Tanzil Uthmani text. English: Sahih International. Via api.alquran.cloud.",
+ "ayahs": [
+  {
+   "ref": "1:5-6",
+   "s": 1,
+   "a": 5,
+   "to": 6,
+   "surah": "Al-Faatiha",
+   "ar": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ﴿٥﴾ ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ ﴿٦﴾",
+   "en": "It is You we worship and You we ask for help. Guide us to the straight path -"
+  },
+  {
+   "ref": "2:45",
+   "s": 2,
+   "a": 45,
+   "to": 45,
+   "surah": "Al-Baqara",
+   "ar": "وَٱسْتَعِينُوا۟ بِٱلصَّبْرِ وَٱلصَّلَوٰةِ ۚ وَإِنَّهَا لَكَبِيرَةٌ إِلَّا عَلَى ٱلْخَٰشِعِينَ",
+   "en": "And seek help through patience and prayer, and indeed, it is difficult except for the humbly submissive [to Allah]"
+  },
+  {
+   "ref": "2:152",
+   "s": 2,
+   "a": 152,
+   "to": 152,
+   "surah": "Al-Baqara",
+   "ar": "فَٱذْكُرُونِىٓ أَذْكُرْكُمْ وَٱشْكُرُوا۟ لِى وَلَا تَكْفُرُونِ",
+   "en": "So remember Me; I will remember you. And be grateful to Me and do not deny Me."
+  },
+  {
+   "ref": "2:153",
+   "s": 2,
+   "a": 153,
+   "to": 153,
+   "surah": "Al-Baqara",
+   "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱسْتَعِينُوا۟ بِٱلصَّبْرِ وَٱلصَّلَوٰةِ ۚ إِنَّ ٱللَّهَ مَعَ ٱلصَّٰبِرِينَ",
+   "en": "O you who have believed, seek help through patience and prayer. Indeed, Allah is with the patient."
+  },
+  {
+   "ref": "2:155-156",
+   "s": 2,
+   "a": 155,
+   "to": 156,
+   "surah": "Al-Baqara",
+   "ar": "وَلَنَبْلُوَنَّكُم بِشَىْءٍۢ مِّنَ ٱلْخَوْفِ وَٱلْجُوعِ وَنَقْصٍۢ مِّنَ ٱلْأَمْوَٰلِ وَٱلْأَنفُسِ وَٱلثَّمَرَٰتِ ۗ وَبَشِّرِ ٱلصَّٰبِرِينَ ﴿١٥٥﴾ ٱلَّذِينَ إِذَآ أَصَٰبَتْهُم مُّصِيبَةٌۭ قَالُوٓا۟ إِنَّا لِلَّهِ وَإِنَّآ إِلَيْهِ رَٰجِعُونَ ﴿١٥٦﴾",
+   "en": "And We will surely test you with something of fear and hunger and a loss of wealth and lives and fruits, but give good tidings to the patient, Who, when disaster strikes them, say, \"Indeed we belong to Allah, and indeed to Him we will return.\""
+  },
+  {
+   "ref": "2:186",
+   "s": 2,
+   "a": 186,
+   "to": 186,
+   "surah": "Al-Baqara",
+   "ar": "وَإِذَا سَأَلَكَ عِبَادِى عَنِّى فَإِنِّى قَرِيبٌ ۖ أُجِيبُ دَعْوَةَ ٱلدَّاعِ إِذَا دَعَانِ ۖ فَلْيَسْتَجِيبُوا۟ لِى وَلْيُؤْمِنُوا۟ بِى لَعَلَّهُمْ يَرْشُدُونَ",
+   "en": "And when My servants ask you, [O Muhammad], concerning Me - indeed I am near. I respond to the invocation of the supplicant when he calls upon Me. So let them respond to Me [by obedience] and believe in Me that they may be [rightly] guided."
+  },
+  {
+   "ref": "2:201",
+   "s": 2,
+   "a": 201,
+   "to": 201,
+   "surah": "Al-Baqara",
+   "ar": "وَمِنْهُم مَّن يَقُولُ رَبَّنَآ ءَاتِنَا فِى ٱلدُّنْيَا حَسَنَةًۭ وَفِى ٱلْءَاخِرَةِ حَسَنَةًۭ وَقِنَا عَذَابَ ٱلنَّارِ",
+   "en": "But among them is he who says, \"Our Lord, give us in this world [that which is] good and in the Hereafter [that which is] good and protect us from the punishment of the Fire.\""
+  },
+  {
+   "ref": "2:238",
+   "s": 2,
+   "a": 238,
+   "to": 238,
+   "surah": "Al-Baqara",
+   "ar": "حَٰفِظُوا۟ عَلَى ٱلصَّلَوَٰتِ وَٱلصَّلَوٰةِ ٱلْوُسْطَىٰ وَقُومُوا۟ لِلَّهِ قَٰنِتِينَ",
+   "en": "Maintain with care the [obligatory] prayers and [in particular] the middle prayer and stand before Allah, devoutly obedient."
+  },
+  {
+   "ref": "2:269",
+   "s": 2,
+   "a": 269,
+   "to": 269,
+   "surah": "Al-Baqara",
+   "ar": "يُؤْتِى ٱلْحِكْمَةَ مَن يَشَآءُ ۚ وَمَن يُؤْتَ ٱلْحِكْمَةَ فَقَدْ أُوتِىَ خَيْرًۭا كَثِيرًۭا ۗ وَمَا يَذَّكَّرُ إِلَّآ أُو۟لُوا۟ ٱلْأَلْبَٰبِ",
+   "en": "He gives wisdom to whom He wills, and whoever has been given wisdom has certainly been given much good. And none will remember except those of understanding."
+  },
+  {
+   "ref": "3:8",
+   "s": 3,
+   "a": 8,
+   "to": 8,
+   "surah": "Aal-i-Imraan",
+   "ar": "رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً ۚ إِنَّكَ أَنتَ ٱلْوَهَّابُ",
+   "en": "[Who say], \"Our Lord, let not our hearts deviate after You have guided us and grant us from Yourself mercy. Indeed, You are the Bestower."
+  },
+  {
+   "ref": "3:31",
+   "s": 3,
+   "a": 31,
+   "to": 31,
+   "surah": "Aal-i-Imraan",
+   "ar": "قُلْ إِن كُنتُمْ تُحِبُّونَ ٱللَّهَ فَٱتَّبِعُونِى يُحْبِبْكُمُ ٱللَّهُ وَيَغْفِرْ لَكُمْ ذُنُوبَكُمْ ۗ وَٱللَّهُ غَفُورٌۭ رَّحِيمٌۭ",
+   "en": "Say, [O Muhammad], \"If you should love Allah, then follow me, [so] Allah will love you and forgive you your sins. And Allah is Forgiving and Merciful.\""
+  },
+  {
+   "ref": "3:92",
+   "s": 3,
+   "a": 92,
+   "to": 92,
+   "surah": "Aal-i-Imraan",
+   "ar": "لَن تَنَالُوا۟ ٱلْبِرَّ حَتَّىٰ تُنفِقُوا۟ مِمَّا تُحِبُّونَ ۚ وَمَا تُنفِقُوا۟ مِن شَىْءٍۢ فَإِنَّ ٱللَّهَ بِهِۦ عَلِيمٌۭ",
+   "en": "Never will you attain the good [reward] until you spend [in the way of Allah] from that which you love. And whatever you spend - indeed, Allah is Knowing of it."
+  },
+  {
+   "ref": "3:134",
+   "s": 3,
+   "a": 134,
+   "to": 134,
+   "surah": "Aal-i-Imraan",
+   "ar": "ٱلَّذِينَ يُنفِقُونَ فِى ٱلسَّرَّآءِ وَٱلضَّرَّآءِ وَٱلْكَٰظِمِينَ ٱلْغَيْظَ وَٱلْعَافِينَ عَنِ ٱلنَّاسِ ۗ وَٱللَّهُ يُحِبُّ ٱلْمُحْسِنِينَ",
+   "en": "Who spend [in the cause of Allah] during ease and hardship and who restrain anger and who pardon the people - and Allah loves the doers of good;"
+  },
+  {
+   "ref": "3:139",
+   "s": 3,
+   "a": 139,
+   "to": 139,
+   "surah": "Aal-i-Imraan",
+   "ar": "وَلَا تَهِنُوا۟ وَلَا تَحْزَنُوا۟ وَأَنتُمُ ٱلْأَعْلَوْنَ إِن كُنتُم مُّؤْمِنِينَ",
+   "en": "So do not weaken and do not grieve, and you will be superior if you are [true] believers."
+  },
+  {
+   "ref": "3:160",
+   "s": 3,
+   "a": 160,
+   "to": 160,
+   "surah": "Aal-i-Imraan",
+   "ar": "إِن يَنصُرْكُمُ ٱللَّهُ فَلَا غَالِبَ لَكُمْ ۖ وَإِن يَخْذُلْكُمْ فَمَن ذَا ٱلَّذِى يَنصُرُكُم مِّنۢ بَعْدِهِۦ ۗ وَعَلَى ٱللَّهِ فَلْيَتَوَكَّلِ ٱلْمُؤْمِنُونَ",
+   "en": "If Allah should aid you, no one can overcome you; but if He should forsake you, who is there that can aid you after Him? And upon Allah let the believers rely."
+  },
+  {
+   "ref": "3:173",
+   "s": 3,
+   "a": 173,
+   "to": 173,
+   "surah": "Aal-i-Imraan",
+   "ar": "ٱلَّذِينَ قَالَ لَهُمُ ٱلنَّاسُ إِنَّ ٱلنَّاسَ قَدْ جَمَعُوا۟ لَكُمْ فَٱخْشَوْهُمْ فَزَادَهُمْ إِيمَٰنًۭا وَقَالُوا۟ حَسْبُنَا ٱللَّهُ وَنِعْمَ ٱلْوَكِيلُ",
+   "en": "Those to whom hypocrites said, \"Indeed, the people have gathered against you, so fear them.\" But it [merely] increased them in faith, and they said, \"Sufficient for us is Allah, and [He is] the best Disposer of affairs.\""
+  },
+  {
+   "ref": "3:200",
+   "s": 3,
+   "a": 200,
+   "to": 200,
+   "surah": "Aal-i-Imraan",
+   "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱصْبِرُوا۟ وَصَابِرُوا۟ وَرَابِطُوا۟ وَٱتَّقُوا۟ ٱللَّهَ لَعَلَّكُمْ تُفْلِحُونَ",
+   "en": "O you who have believed, persevere and endure and remain stationed and fear Allah that you may be successful."
+  },
+  {
+   "ref": "4:28",
+   "s": 4,
+   "a": 28,
+   "to": 28,
+   "surah": "An-Nisaa",
+   "ar": "يُرِيدُ ٱللَّهُ أَن يُخَفِّفَ عَنكُمْ ۚ وَخُلِقَ ٱلْإِنسَٰنُ ضَعِيفًۭا",
+   "en": "And Allah wants to lighten for you [your difficulties]; and mankind was created weak."
+  },
+  {
+   "ref": "6:162-163",
+   "s": 6,
+   "a": 162,
+   "to": 163,
+   "surah": "Al-An'aam",
+   "ar": "قُلْ إِنَّ صَلَاتِى وَنُسُكِى وَمَحْيَاىَ وَمَمَاتِى لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ ﴿١٦٢﴾ لَا شَرِيكَ لَهُۥ ۖ وَبِذَٰلِكَ أُمِرْتُ وَأَنَا۠ أَوَّلُ ٱلْمُسْلِمِينَ ﴿١٦٣﴾",
+   "en": "Say, \"Indeed, my prayer, my rites of sacrifice, my living and my dying are for Allah, Lord of the worlds. No partner has He. And this I have been commanded, and I am the first [among you] of the Muslims.\""
+  },
+  {
+   "ref": "7:23",
+   "s": 7,
+   "a": 23,
+   "to": 23,
+   "surah": "Al-A'raaf",
+   "ar": "قَالَا رَبَّنَا ظَلَمْنَآ أَنفُسَنَا وَإِن لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ ٱلْخَٰسِرِينَ",
+   "en": "They said, \"Our Lord, we have wronged ourselves, and if You do not forgive us and have mercy upon us, we will surely be among the losers.\""
+  },
+  {
+   "ref": "7:56",
+   "s": 7,
+   "a": 56,
+   "to": 56,
+   "surah": "Al-A'raaf",
+   "ar": "وَلَا تُفْسِدُوا۟ فِى ٱلْأَرْضِ بَعْدَ إِصْلَٰحِهَا وَٱدْعُوهُ خَوْفًۭا وَطَمَعًا ۚ إِنَّ رَحْمَتَ ٱللَّهِ قَرِيبٌۭ مِّنَ ٱلْمُحْسِنِينَ",
+   "en": "And cause not corruption upon the earth after its reformation. And invoke Him in fear and aspiration. Indeed, the mercy of Allah is near to the doers of good."
+  },
+  {
+   "ref": "7:199",
+   "s": 7,
+   "a": 199,
+   "to": 199,
+   "surah": "Al-A'raaf",
+   "ar": "خُذِ ٱلْعَفْوَ وَأْمُرْ بِٱلْعُرْفِ وَأَعْرِضْ عَنِ ٱلْجَٰهِلِينَ",
+   "en": "Take what is given freely, enjoin what is good, and turn away from the ignorant."
+  },
+  {
+   "ref": "7:204",
+   "s": 7,
+   "a": 204,
+   "to": 204,
+   "surah": "Al-A'raaf",
+   "ar": "وَإِذَا قُرِئَ ٱلْقُرْءَانُ فَٱسْتَمِعُوا۟ لَهُۥ وَأَنصِتُوا۟ لَعَلَّكُمْ تُرْحَمُونَ",
+   "en": "So when the Qur'an is recited, then listen to it and pay attention that you may receive mercy."
+  },
+  {
+   "ref": "8:46",
+   "s": 8,
+   "a": 46,
+   "to": 46,
+   "surah": "Al-Anfaal",
+   "ar": "وَأَطِيعُوا۟ ٱللَّهَ وَرَسُولَهُۥ وَلَا تَنَٰزَعُوا۟ فَتَفْشَلُوا۟ وَتَذْهَبَ رِيحُكُمْ ۖ وَٱصْبِرُوٓا۟ ۚ إِنَّ ٱللَّهَ مَعَ ٱلصَّٰبِرِينَ",
+   "en": "And obey Allah and His Messenger, and do not dispute and [thus] lose courage and [then] your strength would depart; and be patient. Indeed, Allah is with the patient."
+  },
+  {
+   "ref": "9:51",
+   "s": 9,
+   "a": 51,
+   "to": 51,
+   "surah": "At-Tawba",
+   "ar": "قُل لَّن يُصِيبَنَآ إِلَّا مَا كَتَبَ ٱللَّهُ لَنَا هُوَ مَوْلَىٰنَا ۚ وَعَلَى ٱللَّهِ فَلْيَتَوَكَّلِ ٱلْمُؤْمِنُونَ",
+   "en": "Say, \"Never will we be struck except by what Allah has decreed for us; He is our protector.\" And upon Allah let the believers rely."
+  },
+  {
+   "ref": "9:129",
+   "s": 9,
+   "a": 129,
+   "to": 129,
+   "surah": "At-Tawba",
+   "ar": "فَإِن تَوَلَّوْا۟ فَقُلْ حَسْبِىَ ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ۖ عَلَيْهِ تَوَكَّلْتُ ۖ وَهُوَ رَبُّ ٱلْعَرْشِ ٱلْعَظِيمِ",
+   "en": "But if they turn away, [O Muhammad], say, \"Sufficient for me is Allah; there is no deity except Him. On Him I have relied, and He is the Lord of the Great Throne.\""
+  },
+  {
+   "ref": "10:57",
+   "s": 10,
+   "a": 57,
+   "to": 57,
+   "surah": "Yunus",
+   "ar": "يَٰٓأَيُّهَا ٱلنَّاسُ قَدْ جَآءَتْكُم مَّوْعِظَةٌۭ مِّن رَّبِّكُمْ وَشِفَآءٌۭ لِّمَا فِى ٱلصُّدُورِ وَهُدًۭى وَرَحْمَةٌۭ لِّلْمُؤْمِنِينَ",
+   "en": "O mankind, there has to come to you instruction from your Lord and healing for what is in the breasts and guidance and mercy for the believers."
+  },
+  {
+   "ref": "10:62",
+   "s": 10,
+   "a": 62,
+   "to": 62,
+   "surah": "Yunus",
+   "ar": "أَلَآ إِنَّ أَوْلِيَآءَ ٱللَّهِ لَا خَوْفٌ عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَ",
+   "en": "Unquestionably, [for] the allies of Allah there will be no fear concerning them, nor will they grieve"
+  },
+  {
+   "ref": "11:6",
+   "s": 11,
+   "a": 6,
+   "to": 6,
+   "surah": "Hud",
+   "ar": "۞ وَمَا مِن دَآبَّةٍۢ فِى ٱلْأَرْضِ إِلَّا عَلَى ٱللَّهِ رِزْقُهَا وَيَعْلَمُ مُسْتَقَرَّهَا وَمُسْتَوْدَعَهَا ۚ كُلٌّۭ فِى كِتَٰبٍۢ مُّبِينٍۢ",
+   "en": "And there is no creature on earth but that upon Allah is its provision, and He knows its place of dwelling and place of storage. All is in a clear register."
+  },
+  {
+   "ref": "11:115",
+   "s": 11,
+   "a": 115,
+   "to": 115,
+   "surah": "Hud",
+   "ar": "وَٱصْبِرْ فَإِنَّ ٱللَّهَ لَا يُضِيعُ أَجْرَ ٱلْمُحْسِنِينَ",
+   "en": "And be patient, for indeed, Allah does not allow to be lost the reward of those who do good."
+  },
+  {
+   "ref": "12:86",
+   "s": 12,
+   "a": 86,
+   "to": 86,
+   "surah": "Yusuf",
+   "ar": "قَالَ إِنَّمَآ أَشْكُوا۟ بَثِّى وَحُزْنِىٓ إِلَى ٱللَّهِ وَأَعْلَمُ مِنَ ٱللَّهِ مَا لَا تَعْلَمُونَ",
+   "en": "He said, \"I only complain of my suffering and my grief to Allah, and I know from Allah that which you do not know."
+  },
+  {
+   "ref": "4:110",
+   "s": 4,
+   "a": 110,
+   "to": 110,
+   "surah": "An-Nisaa",
+   "ar": "وَمَن يَعْمَلْ سُوٓءًا أَوْ يَظْلِمْ نَفْسَهُۥ ثُمَّ يَسْتَغْفِرِ ٱللَّهَ يَجِدِ ٱللَّهَ غَفُورًۭا رَّحِيمًۭا",
+   "en": "And whoever does a wrong or wrongs himself but then seeks forgiveness of Allah will find Allah Forgiving and Merciful."
+  },
+  {
+   "ref": "13:28",
+   "s": 13,
+   "a": 28,
+   "to": 28,
+   "surah": "Ar-Ra'd",
+   "ar": "ٱلَّذِينَ ءَامَنُوا۟ وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ ٱللَّهِ ۗ أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ",
+   "en": "Those who have believed and whose hearts are assured by the remembrance of Allah. Unquestionably, by the remembrance of Allah hearts are assured.\""
+  },
+  {
+   "ref": "14:7",
+   "s": 14,
+   "a": 7,
+   "to": 7,
+   "surah": "Ibrahim",
+   "ar": "وَإِذْ تَأَذَّنَ رَبُّكُمْ لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ ۖ وَلَئِن كَفَرْتُمْ إِنَّ عَذَابِى لَشَدِيدٌۭ",
+   "en": "And [remember] when your Lord proclaimed, 'If you are grateful, I will surely increase you [in favor]; but if you deny, indeed, My punishment is severe.' \""
+  },
+  {
+   "ref": "14:40-41",
+   "s": 14,
+   "a": 40,
+   "to": 41,
+   "surah": "Ibrahim",
+   "ar": "رَبِّ ٱجْعَلْنِى مُقِيمَ ٱلصَّلَوٰةِ وَمِن ذُرِّيَّتِى ۚ رَبَّنَا وَتَقَبَّلْ دُعَآءِ ﴿٤٠﴾ رَبَّنَا ٱغْفِرْ لِى وَلِوَٰلِدَىَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ ٱلْحِسَابُ ﴿٤١﴾",
+   "en": "My Lord, make me an establisher of prayer, and [many] from my descendants. Our Lord, and accept my supplication. Our Lord, forgive me and my parents and the believers the Day the account is established.\""
+  },
+  {
+   "ref": "15:49",
+   "s": 15,
+   "a": 49,
+   "to": 49,
+   "surah": "Al-Hijr",
+   "ar": "۞ نَبِّئْ عِبَادِىٓ أَنِّىٓ أَنَا ٱلْغَفُورُ ٱلرَّحِيمُ",
+   "en": "[O Muhammad], inform My servants that it is I who am the Forgiving, the Merciful."
+  },
+  {
+   "ref": "16:18",
+   "s": 16,
+   "a": 18,
+   "to": 18,
+   "surah": "An-Nahl",
+   "ar": "وَإِن تَعُدُّوا۟ نِعْمَةَ ٱللَّهِ لَا تُحْصُوهَآ ۗ إِنَّ ٱللَّهَ لَغَفُورٌۭ رَّحِيمٌۭ",
+   "en": "And if you should count the favors of Allah, you could not enumerate them. Indeed, Allah is Forgiving and Merciful."
+  },
+  {
+   "ref": "16:97",
+   "s": 16,
+   "a": 97,
+   "to": 97,
+   "surah": "An-Nahl",
+   "ar": "مَنْ عَمِلَ صَٰلِحًۭا مِّن ذَكَرٍ أَوْ أُنثَىٰ وَهُوَ مُؤْمِنٌۭ فَلَنُحْيِيَنَّهُۥ حَيَوٰةًۭ طَيِّبَةًۭ ۖ وَلَنَجْزِيَنَّهُمْ أَجْرَهُم بِأَحْسَنِ مَا كَانُوا۟ يَعْمَلُونَ",
+   "en": "Whoever does righteousness, whether male or female, while he is a believer - We will surely cause him to live a good life, and We will surely give them their reward [in the Hereafter] according to the best of what they used to do."
+  },
+  {
+   "ref": "16:128",
+   "s": 16,
+   "a": 128,
+   "to": 128,
+   "surah": "An-Nahl",
+   "ar": "إِنَّ ٱللَّهَ مَعَ ٱلَّذِينَ ٱتَّقَوا۟ وَّٱلَّذِينَ هُم مُّحْسِنُونَ",
+   "en": "Indeed, Allah is with those who fear Him and those who are doers of good."
+  },
+  {
+   "ref": "17:80",
+   "s": 17,
+   "a": 80,
+   "to": 80,
+   "surah": "Al-Israa",
+   "ar": "وَقُل رَّبِّ أَدْخِلْنِى مُدْخَلَ صِدْقٍۢ وَأَخْرِجْنِى مُخْرَجَ صِدْقٍۢ وَٱجْعَل لِّى مِن لَّدُنكَ سُلْطَٰنًۭا نَّصِيرًۭا",
+   "en": "And say, \"My Lord, cause me to enter a sound entrance and to exit a sound exit and grant me from Yourself a supporting authority.\""
+  },
+  {
+   "ref": "17:82",
+   "s": 17,
+   "a": 82,
+   "to": 82,
+   "surah": "Al-Israa",
+   "ar": "وَنُنَزِّلُ مِنَ ٱلْقُرْءَانِ مَا هُوَ شِفَآءٌۭ وَرَحْمَةٌۭ لِّلْمُؤْمِنِينَ ۙ وَلَا يَزِيدُ ٱلظَّٰلِمِينَ إِلَّا خَسَارًۭا",
+   "en": "And We send down of the Qur'an that which is healing and mercy for the believers, but it does not increase the wrongdoers except in loss."
+  },
+  {
+   "ref": "18:10",
+   "s": 18,
+   "a": 10,
+   "to": 10,
+   "surah": "Al-Kahf",
+   "ar": "إِذْ أَوَى ٱلْفِتْيَةُ إِلَى ٱلْكَهْفِ فَقَالُوا۟ رَبَّنَآ ءَاتِنَا مِن لَّدُنكَ رَحْمَةًۭ وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًۭا",
+   "en": "[Mention] when the youths retreated to the cave and said, \"Our Lord, grant us from Yourself mercy and prepare for us from our affair right guidance.\""
+  },
+  {
+   "ref": "18:46",
+   "s": 18,
+   "a": 46,
+   "to": 46,
+   "surah": "Al-Kahf",
+   "ar": "ٱلْمَالُ وَٱلْبَنُونَ زِينَةُ ٱلْحَيَوٰةِ ٱلدُّنْيَا ۖ وَٱلْبَٰقِيَٰتُ ٱلصَّٰلِحَٰتُ خَيْرٌ عِندَ رَبِّكَ ثَوَابًۭا وَخَيْرٌ أَمَلًۭا",
+   "en": "Wealth and children are [but] adornment of the worldly life. But the enduring good deeds are better to your Lord for reward and better for [one's] hope."
+  },
+  {
+   "ref": "18:109",
+   "s": 18,
+   "a": 109,
+   "to": 109,
+   "surah": "Al-Kahf",
+   "ar": "قُل لَّوْ كَانَ ٱلْبَحْرُ مِدَادًۭا لِّكَلِمَٰتِ رَبِّى لَنَفِدَ ٱلْبَحْرُ قَبْلَ أَن تَنفَدَ كَلِمَٰتُ رَبِّى وَلَوْ جِئْنَا بِمِثْلِهِۦ مَدَدًۭا",
+   "en": "Say, \"If the sea were ink for [writing] the words of my Lord, the sea would be exhausted before the words of my Lord were exhausted, even if We brought the like of it as a supplement.\""
+  },
+  {
+   "ref": "19:96",
+   "s": 19,
+   "a": 96,
+   "to": 96,
+   "surah": "Maryam",
+   "ar": "إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ سَيَجْعَلُ لَهُمُ ٱلرَّحْمَٰنُ وُدًّۭا",
+   "en": "Indeed, those who have believed and done righteous deeds - the Most Merciful will appoint for them affection."
+  },
+  {
+   "ref": "20:25-28",
+   "s": 20,
+   "a": 25,
+   "to": 28,
+   "surah": "Taa-Haa",
+   "ar": "قَالَ رَبِّ ٱشْرَحْ لِى صَدْرِى ﴿٢٥﴾ وَيَسِّرْ لِىٓ أَمْرِى ﴿٢٦﴾ وَٱحْلُلْ عُقْدَةًۭ مِّن لِّسَانِى ﴿٢٧﴾ يَفْقَهُوا۟ قَوْلِى ﴿٢٨﴾",
+   "en": "[Moses] said, \"My Lord, expand for me my breast [with assurance] And ease for me my task And untie the knot from my tongue That they may understand my speech."
+  },
+  {
+   "ref": "20:46",
+   "s": 20,
+   "a": 46,
+   "to": 46,
+   "surah": "Taa-Haa",
+   "ar": "قَالَ لَا تَخَافَآ ۖ إِنَّنِى مَعَكُمَآ أَسْمَعُ وَأَرَىٰ",
+   "en": "[Allah] said, \"Fear not. Indeed, I am with you both; I hear and I see."
+  },
+  {
+   "ref": "21:83",
+   "s": 21,
+   "a": 83,
+   "to": 83,
+   "surah": "Al-Anbiyaa",
+   "ar": "۞ وَأَيُّوبَ إِذْ نَادَىٰ رَبَّهُۥٓ أَنِّى مَسَّنِىَ ٱلضُّرُّ وَأَنتَ أَرْحَمُ ٱلرَّٰحِمِينَ",
+   "en": "And [mention] Job, when he called to his Lord, \"Indeed, adversity has touched me, and you are the Most Merciful of the merciful.\""
+  },
+  {
+   "ref": "21:87",
+   "s": 21,
+   "a": 87,
+   "to": 87,
+   "surah": "Al-Anbiyaa",
+   "ar": "وَذَا ٱلنُّونِ إِذ ذَّهَبَ مُغَٰضِبًۭا فَظَنَّ أَن لَّن نَّقْدِرَ عَلَيْهِ فَنَادَىٰ فِى ٱلظُّلُمَٰتِ أَن لَّآ إِلَٰهَ إِلَّآ أَنتَ سُبْحَٰنَكَ إِنِّى كُنتُ مِنَ ٱلظَّٰلِمِينَ",
+   "en": "And [mention] the man of the fish, when he went off in anger and thought that We would not decree [anything] upon him. And he called out within the darknesses, \"There is no deity except You; exalted are You. Indeed, I have been of the wrongdoers.\""
+  },
+  {
+   "ref": "21:89",
+   "s": 21,
+   "a": 89,
+   "to": 89,
+   "surah": "Al-Anbiyaa",
+   "ar": "وَزَكَرِيَّآ إِذْ نَادَىٰ رَبَّهُۥ رَبِّ لَا تَذَرْنِى فَرْدًۭا وَأَنتَ خَيْرُ ٱلْوَٰرِثِينَ",
+   "en": "And [mention] Zechariah, when he called to his Lord, \"My Lord, do not leave me alone [with no heir], while you are the best of inheritors.\""
+  },
+  {
+   "ref": "21:107",
+   "s": 21,
+   "a": 107,
+   "to": 107,
+   "surah": "Al-Anbiyaa",
+   "ar": "وَمَآ أَرْسَلْنَٰكَ إِلَّا رَحْمَةًۭ لِّلْعَٰلَمِينَ",
+   "en": "And We have not sent you, [O Muhammad], except as a mercy to the worlds."
+  },
+  {
+   "ref": "23:1-2",
+   "s": 23,
+   "a": 1,
+   "to": 2,
+   "surah": "Al-Muminoon",
+   "ar": "قَدْ أَفْلَحَ ٱلْمُؤْمِنُونَ ﴿١﴾ ٱلَّذِينَ هُمْ فِى صَلَاتِهِمْ خَٰشِعُونَ ﴿٢﴾",
+   "en": "Certainly will the believers have succeeded: They who are during their prayer humbly submissive"
+  },
+  {
+   "ref": "23:97-98",
+   "s": 23,
+   "a": 97,
+   "to": 98,
+   "surah": "Al-Muminoon",
+   "ar": "وَقُل رَّبِّ أَعُوذُ بِكَ مِنْ هَمَزَٰتِ ٱلشَّيَٰطِينِ ﴿٩٧﴾ وَأَعُوذُ بِكَ رَبِّ أَن يَحْضُرُونِ ﴿٩٨﴾",
+   "en": "And say, \"My Lord, I seek refuge in You from the incitements of the devils, And I seek refuge in You, my Lord, lest they be present with me.\""
+  },
+  {
+   "ref": "23:118",
+   "s": 23,
+   "a": 118,
+   "to": 118,
+   "surah": "Al-Muminoon",
+   "ar": "وَقُل رَّبِّ ٱغْفِرْ وَٱرْحَمْ وَأَنتَ خَيْرُ ٱلرَّٰحِمِينَ",
+   "en": "And, [O Muhammad], say, \"My Lord, forgive and have mercy, and You are the best of the merciful.\""
+  },
+  {
+   "ref": "25:63",
+   "s": 25,
+   "a": 63,
+   "to": 63,
+   "surah": "Al-Furqaan",
+   "ar": "وَعِبَادُ ٱلرَّحْمَٰنِ ٱلَّذِينَ يَمْشُونَ عَلَى ٱلْأَرْضِ هَوْنًۭا وَإِذَا خَاطَبَهُمُ ٱلْجَٰهِلُونَ قَالُوا۟ سَلَٰمًۭا",
+   "en": "And the servants of the Most Merciful are those who walk upon the earth easily, and when the ignorant address them [harshly], they say [words of] peace,"
+  },
+  {
+   "ref": "25:74",
+   "s": 25,
+   "a": 74,
+   "to": 74,
+   "surah": "Al-Furqaan",
+   "ar": "وَٱلَّذِينَ يَقُولُونَ رَبَّنَا هَبْ لَنَا مِنْ أَزْوَٰجِنَا وَذُرِّيَّٰتِنَا قُرَّةَ أَعْيُنٍۢ وَٱجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا",
+   "en": "And those who say, \"Our Lord, grant us from among our wives and offspring comfort to our eyes and make us an example for the righteous.\""
+  },
+  {
+   "ref": "26:78-82",
+   "s": 26,
+   "a": 78,
+   "to": 82,
+   "surah": "Ash-Shu'araa",
+   "ar": "ٱلَّذِى خَلَقَنِى فَهُوَ يَهْدِينِ ﴿٧٨﴾ وَٱلَّذِى هُوَ يُطْعِمُنِى وَيَسْقِينِ ﴿٧٩﴾ وَإِذَا مَرِضْتُ فَهُوَ يَشْفِينِ ﴿٨٠﴾ وَٱلَّذِى يُمِيتُنِى ثُمَّ يُحْيِينِ ﴿٨١﴾ وَٱلَّذِىٓ أَطْمَعُ أَن يَغْفِرَ لِى خَطِيٓـَٔتِى يَوْمَ ٱلدِّينِ ﴿٨٢﴾",
+   "en": "Who created me, and He [it is who] guides me. And it is He who feeds me and gives me drink. And when I am ill, it is He who cures me And who will cause me to die and then bring me to life And who I aspire that He will forgive me my sin on the Day of Recompense.\""
+  },
+  {
+   "ref": "27:62",
+   "s": 27,
+   "a": 62,
+   "to": 62,
+   "surah": "An-Naml",
+   "ar": "أَمَّن يُجِيبُ ٱلْمُضْطَرَّ إِذَا دَعَاهُ وَيَكْشِفُ ٱلسُّوٓءَ وَيَجْعَلُكُمْ خُلَفَآءَ ٱلْأَرْضِ ۗ أَءِلَٰهٌۭ مَّعَ ٱللَّهِ ۚ قَلِيلًۭا مَّا تَذَكَّرُونَ",
+   "en": "Is He [not best] who responds to the desperate one when he calls upon Him and removes evil and makes you inheritors of the earth? Is there a deity with Allah? Little do you remember."
+  },
+  {
+   "ref": "8:2",
+   "s": 8,
+   "a": 2,
+   "to": 2,
+   "surah": "Al-Anfaal",
+   "ar": "إِنَّمَا ٱلْمُؤْمِنُونَ ٱلَّذِينَ إِذَا ذُكِرَ ٱللَّهُ وَجِلَتْ قُلُوبُهُمْ وَإِذَا تُلِيَتْ عَلَيْهِمْ ءَايَٰتُهُۥ زَادَتْهُمْ إِيمَٰنًۭا وَعَلَىٰ رَبِّهِمْ يَتَوَكَّلُونَ",
+   "en": "The believers are only those who, when Allah is mentioned, their hearts become fearful, and when His verses are recited to them, it increases them in faith; and upon their Lord they rely -"
+  },
+  {
+   "ref": "29:2",
+   "s": 29,
+   "a": 2,
+   "to": 2,
+   "surah": "Al-Ankaboot",
+   "ar": "أَحَسِبَ ٱلنَّاسُ أَن يُتْرَكُوٓا۟ أَن يَقُولُوٓا۟ ءَامَنَّا وَهُمْ لَا يُفْتَنُونَ",
+   "en": "Do the people think that they will be left to say, \"We believe\" and they will not be tried?"
+  },
+  {
+   "ref": "29:69",
+   "s": 29,
+   "a": 69,
+   "to": 69,
+   "surah": "Al-Ankaboot",
+   "ar": "وَٱلَّذِينَ جَٰهَدُوا۟ فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا ۚ وَإِنَّ ٱللَّهَ لَمَعَ ٱلْمُحْسِنِينَ",
+   "en": "And those who strive for Us - We will surely guide them to Our ways. And indeed, Allah is with the doers of good."
+  },
+  {
+   "ref": "33:41-42",
+   "s": 33,
+   "a": 41,
+   "to": 42,
+   "surah": "Al-Ahzaab",
+   "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱذْكُرُوا۟ ٱللَّهَ ذِكْرًۭا كَثِيرًۭا ﴿٤١﴾ وَسَبِّحُوهُ بُكْرَةًۭ وَأَصِيلًا ﴿٤٢﴾",
+   "en": "O you who have believed, remember Allah with much remembrance And exalt Him morning and afternoon."
+  },
+  {
+   "ref": "33:56",
+   "s": 33,
+   "a": 56,
+   "to": 56,
+   "surah": "Al-Ahzaab",
+   "ar": "إِنَّ ٱللَّهَ وَمَلَٰٓئِكَتَهُۥ يُصَلُّونَ عَلَى ٱلنَّبِىِّ ۚ يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ صَلُّوا۟ عَلَيْهِ وَسَلِّمُوا۟ تَسْلِيمًا",
+   "en": "Indeed, Allah confers blessing upon the Prophet, and His angels [ask Him to do so]. O you who have believed, ask [Allah to confer] blessing upon him and ask [Allah to grant him] peace."
+  },
+  {
+   "ref": "39:53",
+   "s": 39,
+   "a": 53,
+   "to": 53,
+   "surah": "Az-Zumar",
+   "ar": "۞ قُلْ يَٰعِبَادِىَ ٱلَّذِينَ أَسْرَفُوا۟ عَلَىٰٓ أَنفُسِهِمْ لَا تَقْنَطُوا۟ مِن رَّحْمَةِ ٱللَّهِ ۚ إِنَّ ٱللَّهَ يَغْفِرُ ٱلذُّنُوبَ جَمِيعًا ۚ إِنَّهُۥ هُوَ ٱلْغَفُورُ ٱلرَّحِيمُ",
+   "en": "Say, \"O My servants who have transgressed against themselves [by sinning], do not despair of the mercy of Allah. Indeed, Allah forgives all sins. Indeed, it is He who is the Forgiving, the Merciful.\""
+  },
+  {
+   "ref": "40:44",
+   "s": 40,
+   "a": 44,
+   "to": 44,
+   "surah": "Ghafir",
+   "ar": "فَسَتَذْكُرُونَ مَآ أَقُولُ لَكُمْ ۚ وَأُفَوِّضُ أَمْرِىٓ إِلَى ٱللَّهِ ۚ إِنَّ ٱللَّهَ بَصِيرٌۢ بِٱلْعِبَادِ",
+   "en": "And you will remember what I [now] say to you, and I entrust my affair to Allah. Indeed, Allah is Seeing of [His] servants.\""
+  },
+  {
+   "ref": "40:60",
+   "s": 40,
+   "a": 60,
+   "to": 60,
+   "surah": "Ghafir",
+   "ar": "وَقَالَ رَبُّكُمُ ٱدْعُونِىٓ أَسْتَجِبْ لَكُمْ ۚ إِنَّ ٱلَّذِينَ يَسْتَكْبِرُونَ عَنْ عِبَادَتِى سَيَدْخُلُونَ جَهَنَّمَ دَاخِرِينَ",
+   "en": "And your Lord says, \"Call upon Me; I will respond to you.\" Indeed, those who disdain My worship will enter Hell [rendered] contemptible."
+  },
+  {
+   "ref": "41:34",
+   "s": 41,
+   "a": 34,
+   "to": 34,
+   "surah": "Fussilat",
+   "ar": "وَلَا تَسْتَوِى ٱلْحَسَنَةُ وَلَا ٱلسَّيِّئَةُ ۚ ٱدْفَعْ بِٱلَّتِى هِىَ أَحْسَنُ فَإِذَا ٱلَّذِى بَيْنَكَ وَبَيْنَهُۥ عَدَٰوَةٌۭ كَأَنَّهُۥ وَلِىٌّ حَمِيمٌۭ",
+   "en": "And not equal are the good deed and the bad. Repel [evil] by that [deed] which is better; and thereupon the one whom between you and him is enmity [will become] as though he was a devoted friend."
+  },
+  {
+   "ref": "47:7",
+   "s": 47,
+   "a": 7,
+   "to": 7,
+   "surah": "Muhammad",
+   "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِن تَنصُرُوا۟ ٱللَّهَ يَنصُرْكُمْ وَيُثَبِّتْ أَقْدَامَكُمْ",
+   "en": "O you who have believed, if you support Allah, He will support you and plant firmly your feet."
+  },
+  {
+   "ref": "49:10",
+   "s": 49,
+   "a": 10,
+   "to": 10,
+   "surah": "Al-Hujuraat",
+   "ar": "إِنَّمَا ٱلْمُؤْمِنُونَ إِخْوَةٌۭ فَأَصْلِحُوا۟ بَيْنَ أَخَوَيْكُمْ ۚ وَٱتَّقُوا۟ ٱللَّهَ لَعَلَّكُمْ تُرْحَمُونَ",
+   "en": "The believers are but brothers, so make settlement between your brothers. And fear Allah that you may receive mercy."
+  },
+  {
+   "ref": "50:16",
+   "s": 50,
+   "a": 16,
+   "to": 16,
+   "surah": "Qaaf",
+   "ar": "وَلَقَدْ خَلَقْنَا ٱلْإِنسَٰنَ وَنَعْلَمُ مَا تُوَسْوِسُ بِهِۦ نَفْسُهُۥ ۖ وَنَحْنُ أَقْرَبُ إِلَيْهِ مِنْ حَبْلِ ٱلْوَرِيدِ",
+   "en": "And We have already created man and know what his soul whispers to him, and We are closer to him than [his] jugular vein"
+  },
+  {
+   "ref": "51:56",
+   "s": 51,
+   "a": 56,
+   "to": 56,
+   "surah": "Adh-Dhaariyat",
+   "ar": "وَمَا خَلَقْتُ ٱلْجِنَّ وَٱلْإِنسَ إِلَّا لِيَعْبُدُونِ",
+   "en": "And I did not create the jinn and mankind except to worship Me."
+  },
+  {
+   "ref": "51:58",
+   "s": 51,
+   "a": 58,
+   "to": 58,
+   "surah": "Adh-Dhaariyat",
+   "ar": "إِنَّ ٱللَّهَ هُوَ ٱلرَّزَّاقُ ذُو ٱلْقُوَّةِ ٱلْمَتِينُ",
+   "en": "Indeed, it is Allah who is the [continual] Provider, the firm possessor of strength."
+  },
+  {
+   "ref": "55:13",
+   "s": 55,
+   "a": 13,
+   "to": 13,
+   "surah": "Ar-Rahmaan",
+   "ar": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+   "en": "So which of the favors of your Lord would you deny?"
+  },
+  {
+   "ref": "55:26-27",
+   "s": 55,
+   "a": 26,
+   "to": 27,
+   "surah": "Ar-Rahmaan",
+   "ar": "كُلُّ مَنْ عَلَيْهَا فَانٍۢ ﴿٢٦﴾ وَيَبْقَىٰ وَجْهُ رَبِّكَ ذُو ٱلْجَلَٰلِ وَٱلْإِكْرَامِ ﴿٢٧﴾",
+   "en": "Everyone upon the earth will perish, And there will remain the Face of your Lord, Owner of Majesty and Honor."
+  },
+  {
+   "ref": "55:60",
+   "s": 55,
+   "a": 60,
+   "to": 60,
+   "surah": "Ar-Rahmaan",
+   "ar": "هَلْ جَزَآءُ ٱلْإِحْسَٰنِ إِلَّا ٱلْإِحْسَٰنُ",
+   "en": "Is the reward for good [anything] but good?"
+  },
+  {
+   "ref": "57:16",
+   "s": 57,
+   "a": 16,
+   "to": 16,
+   "surah": "Al-Hadid",
+   "ar": "۞ أَلَمْ يَأْنِ لِلَّذِينَ ءَامَنُوٓا۟ أَن تَخْشَعَ قُلُوبُهُمْ لِذِكْرِ ٱللَّهِ وَمَا نَزَلَ مِنَ ٱلْحَقِّ وَلَا يَكُونُوا۟ كَٱلَّذِينَ أُوتُوا۟ ٱلْكِتَٰبَ مِن قَبْلُ فَطَالَ عَلَيْهِمُ ٱلْأَمَدُ فَقَسَتْ قُلُوبُهُمْ ۖ وَكَثِيرٌۭ مِّنْهُمْ فَٰسِقُونَ",
+   "en": "Has the time not come for those who have believed that their hearts should become humbly submissive at the remembrance of Allah and what has come down of the truth? And let them not be like those who were given the Scripture before, and a long period passed over them, so their hearts hardened; and many of them are defiantly disobedient."
+  },
+  {
+   "ref": "59:22",
+   "s": 59,
+   "a": 22,
+   "to": 22,
+   "surah": "Al-Hashr",
+   "ar": "هُوَ ٱللَّهُ ٱلَّذِى لَآ إِلَٰهَ إِلَّا هُوَ ۖ عَٰلِمُ ٱلْغَيْبِ وَٱلشَّهَٰدَةِ ۖ هُوَ ٱلرَّحْمَٰنُ ٱلرَّحِيمُ",
+   "en": "He is Allah, other than whom there is no deity, Knower of the unseen and the witnessed. He is the Entirely Merciful, the Especially Merciful."
+  },
+  {
+   "ref": "59:23",
+   "s": 59,
+   "a": 23,
+   "to": 23,
+   "surah": "Al-Hashr",
+   "ar": "هُوَ ٱللَّهُ ٱلَّذِى لَآ إِلَٰهَ إِلَّا هُوَ ٱلْمَلِكُ ٱلْقُدُّوسُ ٱلسَّلَٰمُ ٱلْمُؤْمِنُ ٱلْمُهَيْمِنُ ٱلْعَزِيزُ ٱلْجَبَّارُ ٱلْمُتَكَبِّرُ ۚ سُبْحَٰنَ ٱللَّهِ عَمَّا يُشْرِكُونَ",
+   "en": "He is Allah, other than whom there is no deity, the Sovereign, the Pure, the Perfection, the Bestower of Faith, the Overseer, the Exalted in Might, the Compeller, the Superior. Exalted is Allah above whatever they associate with Him."
+  },
+  {
+   "ref": "64:16",
+   "s": 64,
+   "a": 16,
+   "to": 16,
+   "surah": "At-Taghaabun",
+   "ar": "فَٱتَّقُوا۟ ٱللَّهَ مَا ٱسْتَطَعْتُمْ وَٱسْمَعُوا۟ وَأَطِيعُوا۟ وَأَنفِقُوا۟ خَيْرًۭا لِّأَنفُسِكُمْ ۗ وَمَن يُوقَ شُحَّ نَفْسِهِۦ فَأُو۟لَٰٓئِكَ هُمُ ٱلْمُفْلِحُونَ",
+   "en": "So fear Allah as much as you are able and listen and obey and spend [in the way of Allah]; it is better for your selves. And whoever is protected from the stinginess of his soul - it is those who will be the successful."
+  },
+  {
+   "ref": "65:3",
+   "s": 65,
+   "a": 3,
+   "to": 3,
+   "surah": "At-Talaaq",
+   "ar": "وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ ۚ وَمَن يَتَوَكَّلْ عَلَى ٱللَّهِ فَهُوَ حَسْبُهُۥٓ ۚ إِنَّ ٱللَّهَ بَٰلِغُ أَمْرِهِۦ ۚ قَدْ جَعَلَ ٱللَّهُ لِكُلِّ شَىْءٍۢ قَدْرًۭا",
+   "en": "And will provide for him from where he does not expect. And whoever relies upon Allah - then He is sufficient for him. Indeed, Allah will accomplish His purpose. Allah has already set for everything a [decreed] extent."
+  },
+  {
+   "ref": "67:2",
+   "s": 67,
+   "a": 2,
+   "to": 2,
+   "surah": "Al-Mulk",
+   "ar": "ٱلَّذِى خَلَقَ ٱلْمَوْتَ وَٱلْحَيَوٰةَ لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًۭا ۚ وَهُوَ ٱلْعَزِيزُ ٱلْغَفُورُ",
+   "en": "[He] who created death and life to test you [as to] which of you is best in deed - and He is the Exalted in Might, the Forgiving -"
+  },
+  {
+   "ref": "70:5",
+   "s": 70,
+   "a": 5,
+   "to": 5,
+   "surah": "Al-Ma'aarij",
+   "ar": "فَٱصْبِرْ صَبْرًۭا جَمِيلًا",
+   "en": "So be patient with gracious patience."
+  },
+  {
+   "ref": "71:10-12",
+   "s": 71,
+   "a": 10,
+   "to": 12,
+   "surah": "Nooh",
+   "ar": "فَقُلْتُ ٱسْتَغْفِرُوا۟ رَبَّكُمْ إِنَّهُۥ كَانَ غَفَّارًۭا ﴿١٠﴾ يُرْسِلِ ٱلسَّمَآءَ عَلَيْكُم مِّدْرَارًۭا ﴿١١﴾ وَيُمْدِدْكُم بِأَمْوَٰلٍۢ وَبَنِينَ وَيَجْعَل لَّكُمْ جَنَّٰتٍۢ وَيَجْعَل لَّكُمْ أَنْهَٰرًۭا ﴿١٢﴾",
+   "en": "And said, 'Ask forgiveness of your Lord. Indeed, He is ever a Perpetual Forgiver. He will send [rain from] the sky upon you in [continuing] showers And give you increase in wealth and children and provide for you gardens and provide for you rivers."
+  },
+  {
+   "ref": "73:9",
+   "s": 73,
+   "a": 9,
+   "to": 9,
+   "surah": "Al-Muzzammil",
+   "ar": "رَّبُّ ٱلْمَشْرِقِ وَٱلْمَغْرِبِ لَآ إِلَٰهَ إِلَّا هُوَ فَٱتَّخِذْهُ وَكِيلًۭا",
+   "en": "[He is] the Lord of the East and the West; there is no deity except Him, so take Him as Disposer of [your] affairs."
+  },
+  {
+   "ref": "87:14-15",
+   "s": 87,
+   "a": 14,
+   "to": 15,
+   "surah": "Al-A'laa",
+   "ar": "قَدْ أَفْلَحَ مَن تَزَكَّىٰ ﴿١٤﴾ وَذَكَرَ ٱسْمَ رَبِّهِۦ فَصَلَّىٰ ﴿١٥﴾",
+   "en": "He has certainly succeeded who purifies himself And mentions the name of his Lord and prays."
+  },
+  {
+   "ref": "87:16-17",
+   "s": 87,
+   "a": 16,
+   "to": 17,
+   "surah": "Al-A'laa",
+   "ar": "بَلْ تُؤْثِرُونَ ٱلْحَيَوٰةَ ٱلدُّنْيَا ﴿١٦﴾ وَٱلْءَاخِرَةُ خَيْرٌۭ وَأَبْقَىٰٓ ﴿١٧﴾",
+   "en": "But you prefer the worldly life, While the Hereafter is better and more enduring."
+  },
+  {
+   "ref": "89:27-30",
+   "s": 89,
+   "a": 27,
+   "to": 30,
+   "surah": "Al-Fajr",
+   "ar": "يَٰٓأَيَّتُهَا ٱلنَّفْسُ ٱلْمُطْمَئِنَّةُ ﴿٢٧﴾ ٱرْجِعِىٓ إِلَىٰ رَبِّكِ رَاضِيَةًۭ مَّرْضِيَّةًۭ ﴿٢٨﴾ فَٱدْخُلِى فِى عِبَٰدِى ﴿٢٩﴾ وَٱدْخُلِى جَنَّتِى ﴿٣٠﴾",
+   "en": "[To the righteous it will be said], \"O reassured soul, Return to your Lord, well-pleased and pleasing [to Him], And enter among My [righteous] servants And enter My Paradise.\""
+  },
+  {
+   "ref": "93:3-5",
+   "s": 93,
+   "a": 3,
+   "to": 5,
+   "surah": "Ad-Dhuhaa",
+   "ar": "مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ ﴿٣﴾ وَلَلْءَاخِرَةُ خَيْرٌۭ لَّكَ مِنَ ٱلْأُولَىٰ ﴿٤﴾ وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰٓ ﴿٥﴾",
+   "en": "Your Lord has not taken leave of you, [O Muhammad], nor has He detested [you]. And the Hereafter is better for you than the first [life]. And your Lord is going to give you, and you will be satisfied."
+  },
+  {
+   "ref": "93:6-8",
+   "s": 93,
+   "a": 6,
+   "to": 8,
+   "surah": "Ad-Dhuhaa",
+   "ar": "أَلَمْ يَجِدْكَ يَتِيمًۭا فَـَٔاوَىٰ ﴿٦﴾ وَوَجَدَكَ ضَآلًّۭا فَهَدَىٰ ﴿٧﴾ وَوَجَدَكَ عَآئِلًۭا فَأَغْنَىٰ ﴿٨﴾",
+   "en": "Did He not find you an orphan and give [you] refuge? And He found you lost and guided [you], And He found you poor and made [you] self-sufficient."
+  },
+  {
+   "ref": "94:5-8",
+   "s": 94,
+   "a": 5,
+   "to": 8,
+   "surah": "Ash-Sharh",
+   "ar": "فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا ﴿٥﴾ إِنَّ مَعَ ٱلْعُسْرِ يُسْرًۭا ﴿٦﴾ فَإِذَا فَرَغْتَ فَٱنصَبْ ﴿٧﴾ وَإِلَىٰ رَبِّكَ فَٱرْغَب ﴿٨﴾",
+   "en": "For indeed, with hardship [will be] ease. Indeed, with hardship [will be] ease. So when you have finished [your duties], then stand up [for worship]. And to your Lord direct [your] longing."
+  },
+  {
+   "ref": "95:4-6",
+   "s": 95,
+   "a": 4,
+   "to": 6,
+   "surah": "At-Tin",
+   "ar": "لَقَدْ خَلَقْنَا ٱلْإِنسَٰنَ فِىٓ أَحْسَنِ تَقْوِيمٍۢ ﴿٤﴾ ثُمَّ رَدَدْنَٰهُ أَسْفَلَ سَٰفِلِينَ ﴿٥﴾ إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ فَلَهُمْ أَجْرٌ غَيْرُ مَمْنُونٍۢ ﴿٦﴾",
+   "en": "We have certainly created man in the best of stature; Then We return him to the lowest of the low, Except for those who believe and do righteous deeds, for they will have a reward uninterrupted."
+  },
+  {
+   "ref": "96:1-5",
+   "s": 96,
+   "a": 1,
+   "to": 5,
+   "surah": "Al-Alaq",
+   "ar": "ٱقْرَأْ بِٱسْمِ رَبِّكَ ٱلَّذِى خَلَقَ ﴿١﴾ خَلَقَ ٱلْإِنسَٰنَ مِنْ عَلَقٍ ﴿٢﴾ ٱقْرَأْ وَرَبُّكَ ٱلْأَكْرَمُ ﴿٣﴾ ٱلَّذِى عَلَّمَ بِٱلْقَلَمِ ﴿٤﴾ عَلَّمَ ٱلْإِنسَٰنَ مَا لَمْ يَعْلَمْ ﴿٥﴾",
+   "en": "Recite in the name of your Lord who created - Created man from a clinging substance. Recite, and your Lord is the most Generous - Who taught by the pen - Taught man that which he knew not."
+  },
+  {
+   "ref": "97:1-5",
+   "s": 97,
+   "a": 1,
+   "to": 5,
+   "surah": "Al-Qadr",
+   "ar": "بِّسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ إِنَّآ أَنزَلْنَٰهُ فِى لَيْلَةِ ٱلْقَدْرِ ﴿١﴾ وَمَآ أَدْرَىٰكَ مَا لَيْلَةُ ٱلْقَدْرِ ﴿٢﴾ لَيْلَةُ ٱلْقَدْرِ خَيْرٌۭ مِّنْ أَلْفِ شَهْرٍۢ ﴿٣﴾ تَنَزَّلُ ٱلْمَلَٰٓئِكَةُ وَٱلرُّوحُ فِيهَا بِإِذْنِ رَبِّهِم مِّن كُلِّ أَمْرٍۢ ﴿٤﴾ سَلَٰمٌ هِىَ حَتَّىٰ مَطْلَعِ ٱلْفَجْرِ ﴿٥﴾",
+   "en": "Indeed, We sent the Qur'an down during the Night of Decree. And what can make you know what is the Night of Decree? The Night of Decree is better than a thousand months. The angels and the Spirit descend therein by permission of their Lord for every matter. Peace it is until the emergence of dawn."
+  },
+  {
+   "ref": "99:7-8",
+   "s": 99,
+   "a": 7,
+   "to": 8,
+   "surah": "Az-Zalzala",
+   "ar": "فَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًۭا يَرَهُۥ ﴿٧﴾ وَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍۢ شَرًّۭا يَرَهُۥ ﴿٨﴾",
+   "en": "So whoever does an atom's weight of good will see it, And whoever does an atom's weight of evil will see it."
+  },
+  {
+   "ref": "103:1-3",
+   "s": 103,
+   "a": 1,
+   "to": 3,
+   "surah": "Al-Asr",
+   "ar": "وَٱلْعَصْرِ ﴿١﴾ إِنَّ ٱلْإِنسَٰنَ لَفِى خُسْرٍ ﴿٢﴾ إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ ﴿٣﴾",
+   "en": "By time, Indeed, mankind is in loss, Except for those who have believed and done righteous deeds and advised each other to truth and advised each other to patience."
+  },
+  {
+   "ref": "110:3",
+   "s": 110,
+   "a": 3,
+   "to": 3,
+   "surah": "An-Nasr",
+   "ar": "فَسَبِّحْ بِحَمْدِ رَبِّكَ وَٱسْتَغْفِرْهُ ۚ إِنَّهُۥ كَانَ تَوَّابًۢا",
+   "en": "Then exalt [Him] with praise of your Lord and ask forgiveness of Him. Indeed, He is ever Accepting of repentance."
+  },
+  {
+   "ref": "112:1-4",
+   "s": 112,
+   "a": 1,
+   "to": 4,
+   "surah": "Al-Ikhlaas",
+   "ar": "قُلْ هُوَ ٱللَّهُ أَحَدٌ ﴿١﴾ ٱللَّهُ ٱلصَّمَدُ ﴿٢﴾ لَمْ يَلِدْ وَلَمْ يُولَدْ ﴿٣﴾ وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ ﴿٤﴾",
+   "en": "Say, \"He is Allah, [who is] One, Allah, the Eternal Refuge. He neither begets nor is born, Nor is there to Him any equivalent.\""
+  }
+ ]
+}

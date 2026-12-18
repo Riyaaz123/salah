@@ -287,3 +287,6 @@ details summary { cursor: pointer; font-size: .9rem; color: var(--brand-2); font
 .athan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; margin-top: 10px; font-size: .82rem; font-weight: 600; }
 .athan-grid .input { margin-top: 4px; padding: 10px; }
 #athan-status { line-height: 1.9; }
+.ayah-card .arabic.quran { font-size: 1.5rem; line-height: 2.2; margin: 4px 0 8px; }
+.ayah-card .en { font-size: .92rem; }
+.ayah-foot { margin-top: 10px; }
