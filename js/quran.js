@@ -62,33 +62,25 @@ export async function passage(ref) {
   };
 }
 
-// ---- whole-Qur'an rotation (same formula as the Android widget) ----
-// A new ayah every 3 hours. Slot k maps to ayah (k * STRIDE + OFFSET) mod 6236; STRIDE is coprime
-// with 6236, so all 6236 ayahs appear once before any repeats (about 2 years 2 months).
-export const TOTAL_AYAHS = 6236;
+// ---- short-ayah rotation (same formula as the Android widget) ----
+// data/quran/short.json: hand-picked short ayahs (tools/short-ayahs.txt). A new one every 3 hours.
+// Slot k shows item (k * stride + offset) mod N; stride is coprime with N, so every ayah
+// appears once before any repeats.
 export const SLOT_HOURS = 3;
-const STRIDE = 2477;
-const OFFSET = 254; // start the cycle at Ayat al-Kursi
 
-/** Local-time 3-hour slot number (stable across time zones as the phone's clock sees it). */
+/** Local-time 3-hour slot number. */
 export function slotFor(date = new Date()) {
   const localMs = date.getTime() - date.getTimezoneOffset() * 60000;
   return Math.floor(localMs / (SLOT_HOURS * 3600000));
 }
 
-/** Global ayah index (0..6235) for a slot. */
-export const ayahIndexForSlot = (slot) => (((slot * STRIDE + OFFSET) % TOTAL_AYAHS) + TOTAL_AYAHS) % TOTAL_AYAHS;
-
 /** The ayah for a time: { s, a, ref, surah, ar, en, nextAt }. */
 export async function ayahAt(date = new Date()) {
-  const list = await meta();
-  let i = ayahIndexForSlot(slotFor(date));
-  let s = 0;
-  while (i >= list[s].ayahs) { i -= list[s].ayahs; s++; }
-  const n = s + 1, a = i + 1;
-  const d = await getJSON(`s/${n}.json`);
+  const d = await getJSON('short.json');
+  const N = d.items.length;
   const slot = slotFor(date);
+  const x = d.items[(((slot * d.stride + d.offset) % N) + N) % N];
   const nextLocal = (slot + 1) * SLOT_HOURS * 3600000;
   const nextAt = new Date(nextLocal + new Date(nextLocal).getTimezoneOffset() * 60000);
-  return { s: n, a, ref: `${n}:${a}`, surah: list[s].en, ar: d.ar[a - 1], en: d.en[a - 1], nextAt };
+  return { s: x.s, a: x.a, ref: x.ref, surah: x.surah, ar: x.ar, en: x.en, nextAt };
 }
