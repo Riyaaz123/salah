@@ -330,3 +330,25 @@ details summary { cursor: pointer; font-size: .9rem; color: var(--brand-2); font
 .adj-row { padding: 6px 0; border-top: 1px solid var(--line); }
 .guide ul { padding-left: 18px; margin: 6px 0 10px; }
 .guide li { margin-bottom: 6px; font-size: .9rem; }
+
+/* ---------- daily surahs ---------- */
+.reading { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-top: 1px solid var(--line); }
+.reading:first-of-type { border-top: 0; }
+.reading .tick { flex: none; width: 36px; height: 36px; font-size: 1rem; }
+.reading.on .r-title { color: var(--muted); }
+.r-title { font-weight: 700; margin-bottom: 6px; }
+.reading .chips { gap: 6px; margin-bottom: 6px; }
+.reading .chip { padding: 4px 10px; font-size: .8rem; }
+.r-why { font-size: .88rem; line-height: 1.45; }
+.r-ref { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.r-ref .ref { white-space: normal; }
+.grade { font-size: .68rem; font-weight: 700; padding: 1px 8px; border-radius: 99px; text-transform: uppercase; letter-spacing: .03em; }
+.g-sahih { background: color-mix(in srgb, var(--ok) 16%, transparent); color: var(--ok); }
+.g-hasan { background: color-mix(in srgb, var(--jamaah) 16%, transparent); color: var(--jamaah); }
+.g-weak { background: color-mix(in srgb, var(--late) 18%, transparent); color: var(--late); }
+.slot-head { margin: 12px 0 2px; }
+.slot-head:first-of-type { margin-top: 4px; }
+.slot-now { outline: 2px solid var(--gold); }
+.virtues p { margin: 0 0 10px; line-height: 1.5; font-size: .92rem; }
+.virtues p:last-child { margin-bottom: 0; }
+.virtues .ref { white-space: normal; }

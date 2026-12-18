@@ -13,7 +13,7 @@ const DEFAULTS = {
     showTranslation: true,
     showTransliteration: true,
   },
-  days: {},      // 'YYYY-MM-DD' -> { fard: {fajr:'ontime'|...}, sunnah: {id:true} }
+  days: {},      // 'YYYY-MM-DD' -> { fard: {fajr:'ontime'|...}, sunnah: {id:true}, read: {id:true} }
   // Qada (Shafi'i: every missed fard must be made up). Owed per prayer =
   //   tracked "missed" days + qadaExtra (estimates from before tracking) - qadaDone.
   // 'any' holds counts whose prayer isn't known (e.g. the old single qada counter).
@@ -121,6 +121,16 @@ export const store = {
   addQadaEstimate(prayer, n) {
     state.qadaExtra[prayer] = Math.max(0, (state.qadaExtra[prayer] || 0) + n);
     save();
+  },
+
+  /** Tick a recommended surah as read for that date; returns the new state. */
+  toggleRead(dateKey, id) {
+    const d = this.day(dateKey);
+    d.read ||= {};
+    const v = !d.read[id];
+    if (v) d.read[id] = true; else delete d.read[id];
+    save();
+    return v;
   },
 
   toggleSunnah(dateKey, id, value) {

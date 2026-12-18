@@ -2,6 +2,7 @@ import { getPrayerTimes, METHODS } from './praytimes.js';
 import { store, dateKey, save as saveNow, qadaSummary } from './store.js';
 import { sunnahForDay, recommend, byId } from './sunnah.js';
 import { CATEGORIES } from './adhkar.js';
+import { SLOTS, GRADE, activeSlots, upcomingSlot } from './surahs.js';
 import * as Q from './quran.js';
 import * as Athan from './athan.js';
 import { esc, fmtTime, hijri, toast, vibrate } from './util.js';
@@ -302,6 +303,8 @@ function viewToday({ params }) {
 
   <section class="card ayah-card" id="ayah-card" data-key="${key}"></section>
 
+  ${today ? readNowCard(now) : ''}
+
   ${suggest}
 
   <section class="card">
@@ -388,7 +391,7 @@ function dhikrCard(catId, item) {
   <article class="dhikr ${done ? 'done' : ''}" data-action="count" data-k="${k}" data-target="${target}">
     ${item.title ? `<div class="d-title">${esc(item.title)}</div>` : ''}
     ${item.quran
-      ? `<div class="quran-slot" data-quran="${item.quran}"><div class="muted small">Loading Qur'an text…</div></div>`
+      ? `<div class="quran-slot" data-quran="${item.quran}"${item.en ? ` data-en="${esc(item.en)}"` : ''}><div class="muted small">Loading Qur'an text…</div></div>`
       : `<div class="arabic">${esc(item.arabic)}</div>
          ${s.showTransliteration && item.translit ? `<div class="translit">${esc(item.translit)}</div>` : ''}
          ${s.showTranslation && item.en ? `<div class="en">${esc(item.en)}</div>` : ''}`}
@@ -406,6 +409,7 @@ function viewDhikrList(catId) {
   const doneToday = cat.sunnahId && store.day(dateKey()).sunnah[cat.sunnahId];
   return `
   <header class="top"><a class="back" href="#/duas">‹ Du'as</a><h1>${cat.icon} ${esc(cat.title)}</h1><div class="muted small">${esc(cat.subtitle)}${cat.id !== 'everyday' ? ' · tap a card to count' : ''}</div></header>
+  ${cat.intro ? `<section class="card virtues">${cat.intro.map(([t, r]) => `<p>“${esc(t)}” <span class="ref">${esc(r)}</span></p>`).join('')}</section>` : ''}
   ${cat.items.map((it) => dhikrCard(catId, it)).join('')}
   ${cat.sunnahId ? `<button class="btn primary block sticky-btn" data-action="sunnah-done" data-id="${cat.sunnahId}" data-key="${dateKey()}" ${doneToday ? 'disabled' : ''}>${doneToday ? '✓ Completed today' : 'Mark as completed today'}</button>` : ''}`;
 }
@@ -442,19 +446,21 @@ function duaForm(d = {}) {
 }
 
 function viewQuran({ parts }) {
+  if (parts[1] === 'daily') return viewReadings();
   if (parts[1]) return `<div id="surah-view"><header class="top"><a class="back" href="#/quran">‹ Qur'an</a><h1>Loading…</h1></header></div>`;
   const q = store.state.quran;
   return `
   <header class="top"><h1>Qur'an</h1></header>
   ${q.lastSurah ? `<a class="card continue" href="#/quran/${q.lastSurah}/${q.lastAyah}"><span>📖 Continue reading</span><strong id="continue-label">Surah ${q.lastSurah}, ayah ${q.lastAyah}</strong></a>` : ''}
   ${q.bookmarks.length ? `<section class="card"><h2>🔖 Bookmarks</h2><div class="chips">${q.bookmarks.map((b) => `<a class="chip" href="#/quran/${b.s}/${b.a}">${esc(b.label || `${b.s}:${b.a}`)}</a>`).join('')}</div></section>` : ''}
+  <a class="card continue" href="#/quran/daily"><span>🗓 Daily surahs</span><strong>What to read morning, evening, night and Jumu'ah ›</strong></a>
   <input class="input search" placeholder="Search surah by name or number…" data-input="surah-filter">
   <div id="surah-list"><p class="muted center pad">Loading surahs…</p></div>`;
 }
 
 async function hydrateQuran() {
   const { parts } = route();
-  if (parts[0] !== 'quran') return;
+  if (parts[0] !== 'quran' || parts[1] === 'daily') return;
   if (!parts[1]) {
     try {
       const list = await Q.surahList();
@@ -529,7 +535,7 @@ async function hydrateDhikr() {
       el.innerHTML = `
         ${p.basmala ? `<div class="basmala small">${Q.BASMALA}</div>` : ''}
         <div class="arabic quran">${esc(p.ar)}</div>
-        ${store.settings.showTranslation ? `<div class="en">${esc(p.en)}</div>` : ''}`;
+        ${store.settings.showTranslation ? `<div class="en">${esc(el.dataset.en || p.en)}</div>` : ''}`;
     } catch {
       el.innerHTML = `<div class="muted small">Connect to the internet once to load this Qur'an passage (${esc(el.dataset.quran)}). It will be saved for offline use.</div>`;
     }
@@ -537,6 +543,67 @@ async function hydrateDhikr() {
 }
 
 const offlineMsg = () => `<section class="card"><p>📶 Couldn't load the Qur'an text. Connect to the internet once and it will be saved for offline reading.</p></section>`;
+
+// ---------- daily surahs ----------
+/** The date a reading counts for: before Fajr it still belongs to last night. */
+function readKey(now = new Date()) {
+  return now < timesFor(now).fajr ? dateKey(addDays(now, -1)) : dateKey(now);
+}
+
+function readingRow(it, key, read) {
+  const g = GRADE[it.grade];
+  const on = !!read[it.id];
+  return `
+  <div class="reading ${on ? 'on' : ''}">
+    <button class="tick ${on ? 't-ontime' : ''}" data-action="read-toggle" data-id="${it.id}" data-key="${key}" aria-label="Mark ${esc(it.title)} as read">${on ? '✓' : ''}</button>
+    <div class="grow">
+      <div class="r-title">${esc(it.title)}</div>
+      <div class="chips">${it.links.map(([l, h]) => `<a class="chip" href="${h}">${esc(l)}</a>`).join('')}</div>
+      <div class="r-why">${esc(it.why)}</div>
+      <div class="r-ref"><span class="grade ${g.cls}">${g.label}</span> <span class="ref">${esc(it.ref)}</span></div>
+    </div>
+  </div>`;
+}
+
+function readNowCard(now) {
+  const t = timesFor(now);
+  const ids = activeSlots(now, t);
+  const key = readKey(now);
+  const read = store.day(key).read || {};
+  const slots = SLOTS.filter((s) => ids.includes(s.id));
+  if (!slots.length) {
+    const up = upcomingSlot(now, t);
+    return up ? `<section class="card"><div class="row between"><h2>📖 Read today</h2><a class="badge link" href="#/quran/daily">all</a></div>
+      <p class="muted small">Next: <strong>${up.slot.icon} ${esc(up.slot.title)}</strong> readings from Asr (${fmtTime(up.at)}). After this salah: Ayat al-Kursi and the Mu'awwidhat.</p></section>` : '';
+  }
+  return `
+  <section class="card">
+    <div class="row between"><h2>📖 Read now</h2><a class="badge link" href="#/quran/daily">all daily surahs</a></div>
+    ${slots.map((s) => {
+      const done = s.items.filter((i) => read[i.id]).length;
+      return `<div class="slot-head">${s.icon} <strong>${esc(s.title)}</strong> <span class="muted small">· ${done}/${s.items.length} read</span></div>
+        ${s.items.map((i) => readingRow(i, key, read)).join('')}`;
+    }).join('')}
+  </section>`;
+}
+
+function viewReadings() {
+  const now = new Date();
+  const active = hasLocation() ? activeSlots(now, timesFor(now)) : [];
+  const key = readKey(now);
+  const read = store.day(key).read || {};
+  const order = [...SLOTS].sort((a, b) => active.includes(b.id) - active.includes(a.id));
+  return `
+  <header class="top"><a class="back" href="#/quran">‹ Qur'an</a><h1>🗓 Daily surahs</h1>
+    <div class="muted small">What the Sunnah recommends reading, and when. Tick them off as you go; ticks reset each day.</div></header>
+  ${order.map((s) => `
+    <section class="card ${active.includes(s.id) ? 'slot-now' : ''}">
+      <div class="row between"><h2>${s.icon} ${esc(s.title)}</h2>${active.includes(s.id) ? '<span class="now-pill">now</span>' : ''}</div>
+      <div class="muted small">${esc(s.when)}</div>
+      ${s.items.map((i) => readingRow(i, key, read)).join('')}
+    </section>`).join('')}
+  <p class="muted small pad">"Weak chain" narrations are included because the scholars, an-Nawawi among them, allow acting on them for virtuous deeds. They are marked so you know.</p>`;
+}
 
 // ---------- dashboard ----------
 const PRAYER_NAME = Object.fromEntries(FARD.map((p) => [p.id, p.en]));
@@ -993,6 +1060,12 @@ const ACTIONS = {
     el.classList.toggle('on', on);
     el.querySelector('.sc-box').textContent = on ? '✓' : '';
     if (on) toast('✓ ' + (byId[el.dataset.id]?.title || 'Done'));
+  },
+  'read-toggle'(el) {
+    const on = store.toggleRead(el.dataset.key, el.dataset.id);
+    vibrate();
+    if (on) toast('✓ Read, may Allah accept it');
+    rerenderKeepScroll();
   },
   'sunnah-done'(el) {
     store.toggleSunnah(el.dataset.key, el.dataset.id, true);

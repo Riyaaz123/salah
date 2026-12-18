@@ -39,8 +39,19 @@ export async function surah(n) {
   };
 }
 
-/** ref like "2:255" (single ayah), "2:285-286" (range) or "112" (whole surah). */
+/**
+ * ref like "2:255" (single ayah), "2:285-286" (range), "112" (whole surah), or
+ * "2:286/13-20": words 13..20 (0-based, split on spaces) of one ayah, for a du'a inside a longer ayah.
+ */
 export async function passage(ref) {
+  const [base, words] = ref.split('/');
+  if (words) {
+    const [s, a] = base.split(':').map(Number);
+    const [w1, w2] = words.split('-').map(Number);
+    const d = await getJSON(`s/${s}.json`);
+    const all = d.ar[a - 1].split(/\s+/);
+    return { basmala: false, ar: all.slice(w1, w2 + 1).join(' '), en: d.en[a - 1], part: true };
+  }
   if (ref.includes(':')) {
     const [s, range] = ref.split(':');
     const [from, to = from] = range.split('-').map(Number);
