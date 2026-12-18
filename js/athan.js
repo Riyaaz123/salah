@@ -23,12 +23,28 @@ export function athanSettings() {
   return store.settings.athan;
 }
 
+// Created natively by newer APKs (MainActivity.java); their sound plays on the ALARM
+// volume, so the athaan rings even when the phone is on silent/vibrate.
+const ALARM_CH = { athan: 'athan_alarm_v1', fajr: 'athan_fajr_alarm_v1' };
+let alarmVolume = false;
+
 let channelsReady = false;
 async function ensureChannels() {
   if (channelsReady) return;
   const ln = LN();
-  await ln.createChannel({ id: CH.athan, name: 'Athaan', description: 'Full athaan at prayer time', importance: 5, sound: 'athan.mp3', vibration: true, visibility: 1 });
-  await ln.createChannel({ id: CH.fajr, name: 'Fajr athaan', description: 'Fajr athaan', importance: 5, sound: 'athan_fajr.mp3', vibration: true, visibility: 1 });
+  try {
+    const { channels } = await ln.listChannels();
+    const ids = channels.map((c) => c.id);
+    alarmVolume = ids.includes(ALARM_CH.athan) && ids.includes(ALARM_CH.fajr);
+  } catch { alarmVolume = false; }
+  if (alarmVolume) {
+    CH.athan = ALARM_CH.athan;
+    CH.fajr = ALARM_CH.fajr;
+  } else {
+    // older APK: fall back to plugin-made channels (notification volume)
+    await ln.createChannel({ id: CH.athan, name: 'Athaan', description: 'Full athaan at prayer time', importance: 5, sound: 'athan.mp3', vibration: true, visibility: 1 });
+    await ln.createChannel({ id: CH.fajr, name: 'Fajr athaan', description: 'Fajr athaan', importance: 5, sound: 'athan_fajr.mp3', vibration: true, visibility: 1 });
+  }
   await ln.createChannel({ id: CH.notify, name: 'Prayer time', description: 'Notification with the normal sound', importance: 4, vibration: true, visibility: 1 });
   await ln.createChannel({ id: CH.remind, name: 'Reminder before prayer', description: 'Heads-up before a prayer', importance: 3, visibility: 1 });
   channelsReady = true;
@@ -42,7 +58,8 @@ export async function status() {
   let exact = 'granted';
   try { exact = (await ln.checkExactNotificationSetting()).exact_alarm; } catch { /* older Android: always allowed */ }
   const pending = await ln.getPending().catch(() => ({ notifications: [] }));
-  return { native: true, display: perm.display, exact, pending: pending.notifications.length };
+  await ensureChannels().catch(() => {});
+  return { native: true, display: perm.display, exact, pending: pending.notifications.length, alarmVolume };
 }
 
 export async function requestPermission() {

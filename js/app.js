@@ -683,6 +683,9 @@ async function hydrateAthan() {
   if (st.display !== 'granted') bits.push('⚠️ Notifications are blocked. <button class="btn tiny primary" data-action="athan-perm">Allow notifications</button>');
   if (st.exact === 'denied') bits.push('⚠️ Exact alarms are off, so athaan may come late. <button class="btn tiny primary" data-action="athan-exact">Turn on</button>');
   if (!bits.length) bits.push(`✅ Alarms active: ${st.pending} scheduled for the next 2 weeks.`);
+  bits.push(st.alarmVolume
+    ? '🔊 Athaan plays on your <strong>alarm volume</strong>, even when the phone is on silent.'
+    : '⚠️ This version plays the athaan on notification volume, so it\'s silent when your phone is muted. Install the latest Salah APK to fix this.');
   el.innerHTML = bits.join('<br>');
 }
 
