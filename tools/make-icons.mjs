@@ -111,8 +111,8 @@ writeFileSync(new URL('icon-maskable-512.png', out), render(512, { full: true, s
 console.log('icons written');
 
 // Android launcher icon source (@capacitor/assets makes the adaptive icons from it).
-// Adaptive icons can be cropped to a circle of ~61% of the image, so the art is kept small.
+// @capacitor/assets adds its own safe-zone padding when it makes the adaptive icon, so the art fills most of it.
 try {
-  writeFileSync(new URL('../android-app/assets/icon-only.png', import.meta.url), render(1024, { full: true, scale: 0.62 }));
+  writeFileSync(new URL('../android-app/assets/icon-only.png', import.meta.url), render(1024, { full: true, scale: 0.96 }));
   console.log('android icon written');
 } catch { /* android-app folder not present */ }
