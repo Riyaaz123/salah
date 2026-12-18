@@ -1,9 +1,9 @@
 // Offline support: app shell is precached; Qur'an API + fonts are cached as they're used.
-const VERSION = 'salah-v4';
+const VERSION = 'salah-v5';
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './css/styles.css',
   './js/app.js', './js/athan.js', './js/praytimes.js', './js/store.js', './js/sunnah.js', './js/adhkar.js', './js/quran.js', './js/util.js',
-  './data/daily-ayahs.json', './icons/icon.svg', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png',
+  './data/quran/meta.json', './icons/icon.svg', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png',
 ];
 const RUNTIME = 'salah-runtime';
 
@@ -20,7 +20,7 @@ self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
 
   // Qur'an text & fonts: cache-first (they never change)
-  if (url.hostname === 'api.alquran.cloud' || url.hostname.endsWith('fonts.googleapis.com') || url.hostname.endsWith('fonts.gstatic.com')) {
+  if (url.hostname === 'api.alquran.cloud' || url.hostname === 'quran.com' || url.pathname.includes('/data/quran/s/') || url.hostname.endsWith('fonts.googleapis.com') || url.hostname.endsWith('fonts.gstatic.com')) {
     e.respondWith(caches.open(RUNTIME).then(async (c) => {
       const hit = await c.match(e.request);
       if (hit) return hit;

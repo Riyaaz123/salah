@@ -1,3 +1,10 @@
+/* Indo-Pak Qur'an script: Quran.com's IndoPak Nastaleeq font, loaded from Quran.com (CORS-enabled). */
+@font-face {
+  font-family: 'IndoPak';
+  src: url('https://quran.com/fonts/quran/hafs/nastaleeq/indopak/indopak-nastaleeq-waqf-lazim-v4.2.1.woff2') format('woff2'),
+       url('https://quran.com/fonts/quran/hafs/nastaleeq/indopak/indopak-nastaleeq-waqf-lazim-v4.2.1.woff') format('woff');
+  font-display: swap;
+}
 :root {
   --bg: #f6f3ec;
   --card: #ffffff;
@@ -14,8 +21,8 @@
   --miss: #c0453a;
   --radius: 18px;
   --shadow: 0 1px 2px rgba(0,0,0,.04), 0 4px 16px rgba(15,61,52,.06);
-  --ar-font: 'Amiri', 'Traditional Arabic', 'Geeza Pro', serif;
-  --quran-font: 'Amiri Quran', 'Amiri', 'Traditional Arabic', serif;
+  --ar-font: 'IndoPak', 'Amiri', 'Traditional Arabic', 'Geeza Pro', serif;
+  --quran-font: 'IndoPak', 'Amiri Quran', 'Amiri', 'Traditional Arabic', serif;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -155,7 +162,7 @@ details summary { cursor: pointer; font-size: .9rem; color: var(--brand-2); font
 .dhikr.done .counter { background: var(--ok); color: #fff; }
 .d-title { font-weight: 700; color: var(--brand-2); margin-bottom: 8px; }
 .arabic { font-family: var(--ar-font); font-size: 1.55rem; line-height: 2.1; direction: rtl; text-align: right; margin-bottom: 8px; }
-.arabic.quran { font-family: var(--quran-font); font-size: 1.65rem; line-height: 2.4; }
+.arabic.quran { font-family: var(--quran-font); font-size: 1.75rem; line-height: 2.5; }
 .translit { font-style: italic; color: var(--muted); font-size: .9rem; margin-bottom: 6px; }
 .en { font-size: .93rem; }
 .note { margin-top: 8px; font-size: .82rem; background: var(--gold-soft); padding: 8px 10px; border-radius: 10px; }

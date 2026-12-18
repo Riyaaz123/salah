@@ -640,27 +640,17 @@ function viewMore() {
 }
 
 // ---------- ayah of the day ----------
-// Same rotation as the Android home-screen widget: index = days since 1970 (local date) mod list length.
-let dailyAyahs = null;
-async function loadDailyAyahs() {
-  if (!dailyAyahs) dailyAyahs = fetch('./data/daily-ayahs.json').then((r) => r.json()).then((j) => j.ayahs).catch((e) => { dailyAyahs = null; throw e; });
-  return dailyAyahs;
-}
-function ayahIndexFor(date, n) {
-  const days = Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000);
-  return ((days % n) + n) % n;
-}
+// Same rotation as the Android home-screen widget: the whole Qur'an, a new ayah every 3 hours, no repeats.
 async function hydrateAyah() {
   const el = document.getElementById('ayah-card');
   if (!el) return;
   try {
-    const list = await loadDailyAyahs();
-    const x = list[ayahIndexFor(parseKey(el.dataset.key), list.length)];
+    const x = await Q.ayahAt(new Date());
     el.innerHTML = `
-      <div class="row between"><h2>📖 Ayah of the day</h2><a class="badge link" href="#/quran/${x.s}/${x.a}">${esc(x.surah)} ${esc(x.ref)}</a></div>
+      <div class="row between"><h2>📖 Ayah for now</h2><a class="badge link" href="#/quran/${x.s}/${x.a}">${esc(x.surah)} ${esc(x.ref)}</a></div>
       <div class="arabic quran">${esc(x.ar)}</div>
       ${store.settings.showTranslation ? `<div class="en">${esc(x.en)}</div>` : ''}
-      <div class="row between ayah-foot"><span class="muted small">A new ayah every day${Athan.isNative() ? ' · also on your home-screen widget' : ''}</span><a class="btn small" href="#/quran/${x.s}/${x.a}">Read in context ›</a></div>`;
+      <div class="row between ayah-foot"><span class="muted small">Next ayah at ${fmtTime(x.nextAt)}${Athan.isNative() ? ' · also on your home-screen widget' : ''}</span><a class="btn small" href="#/quran/${x.s}/${x.a}">Read in context ›</a></div>`;
   } catch {
     el.remove();
   }
