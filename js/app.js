@@ -1,5 +1,5 @@
 import { getPrayerTimes, METHODS } from './praytimes.js';
-import { store, dateKey, save as saveNow } from './store.js';
+import { store, dateKey, save as saveNow, qadaSummary } from './store.js';
 import { sunnahForDay, recommend, byId } from './sunnah.js';
 import { CATEGORIES } from './adhkar.js';
 import * as Q from './quran.js';
@@ -297,7 +297,7 @@ function viewToday({ params }) {
       ${row('isha', 'Isha', 'العشاء')}
     </ul>
     <div class="muted small center hint">Tap the circle to mark a salah · tap a sunnah to tick it off</div>
-    ${store.state.qada > 0 ? `<div class="qada-note">Qada to make up: <strong>${store.state.qada}</strong> · <a href="#/more">manage</a></div>` : ''}
+    ${qadaSummary().total > 0 ? `<div class="qada-note">Qada to make up: <strong>${qadaSummary().total}</strong> · <a href="#/more">dashboard</a></div>` : ''}
   </section>
 
   <section class="card ayah-card" id="ayah-card" data-key="${key}"></section>
@@ -538,52 +538,211 @@ async function hydrateDhikr() {
 
 const offlineMsg = () => `<section class="card"><p>📶 Couldn't load the Qur'an text. Connect to the internet once and it will be saved for offline reading.</p></section>`;
 
-function viewMore() {
-  const s = store.settings;
-  const st = streaks();
-  // last 7 days stats
-  let total = 0, prayed = 0, onTime = 0;
-  for (let i = 0; i < 7; i++) {
-    const f = store.state.days[dateKey(addDays(new Date(), -i))]?.fard || {};
+// ---------- dashboard ----------
+const PRAYER_NAME = Object.fromEntries(FARD.map((p) => [p.id, p.en]));
+const RAKAHS = { fajr: 2, dhuhr: 4, asr: 4, maghrib: 3, isha: 4 };
+
+/** First day to count from: the chosen start date, else the first day anything was logged. */
+function inceptionKey() {
+  if (store.state.startDate) return store.state.startDate;
+  const keys = Object.keys(store.state.days).filter((k) => Object.keys(store.state.days[k].fard || {}).length).sort();
+  return keys[0] || dateKey();
+}
+
+/** Lifetime counts from inception to now. Today only counts prayers whose time has started. */
+function lifetimeStats() {
+  const start = parseKey(inceptionKey());
+  const now = new Date();
+  const todayKey = dateKey(now);
+  const tToday = hasLocation() ? timesFor(now) : null;
+  const per = Object.fromEntries(FARD.map((p) => [p.id, { jamaah: 0, ontime: 0, late: 0, missed: 0, none: 0 }]));
+  let days = 0;
+  for (let d = new Date(start); dateKey(d) <= todayKey; d = addDays(d, 1)) {
+    const k = dateKey(d);
+    days++;
+    const f = store.state.days[k]?.fard || {};
     for (const p of FARD) {
-      total++;
-      if (f[p.id] && f[p.id] !== 'missed') prayed++;
-      if (f[p.id] === 'ontime' || f[p.id] === 'jamaah') onTime++;
+      const s = f[p.id];
+      if (s && per[p.id][s] !== undefined) per[p.id][s]++;
+      else if (k !== todayKey || (tToday && now >= tToday[p.id])) per[p.id].none++;
     }
+    if (days > 40000) break; // safety
   }
-  const days = [...Array(14)].map((_, i) => addDays(new Date(), -13 + i));
+  const sum = { jamaah: 0, ontime: 0, late: 0, missed: 0, none: 0 };
+  for (const p of FARD) for (const s of Object.keys(sum)) sum[s] += per[p.id][s];
+  const due = sum.jamaah + sum.ontime + sum.late + sum.missed + sum.none;
+  const prayed = sum.jamaah + sum.ontime + sum.late;
+  return { start, days, per, sum, due, prayed };
+}
+
+const SEGMENTS = [
+  ['jamaah', 'In jama\'ah', 'var(--jamaah)'],
+  ['ontime', 'On time', 'var(--ok)'],
+  ['late', 'Late', 'var(--late)'],
+  ['missed', 'Missed', 'var(--miss)'],
+  ['none', 'Not logged', 'var(--line)'],
+];
+
+function stackBar(counts, total) {
+  if (!total) return '<div class="stackbar empty"></div>';
+  return `<div class="stackbar" role="img" aria-label="${SEGMENTS.map(([k, l]) => `${l} ${counts[k]}`).join(', ')}">${SEGMENTS
+    .filter(([k]) => counts[k] > 0)
+    .map(([k, l, c]) => `<span style="flex:${counts[k]};background:${c}" title="${l}: ${counts[k]} (${Math.round((counts[k] / total) * 100)}%)"></span>`)
+    .join('')}</div>`;
+}
+
+const pct = (n, d) => (d ? Math.round((n / d) * 100) : 0);
+const num = (n) => n.toLocaleString();
+
+function viewDashboard() {
+  const L = lifetimeStats();
+  const Q = qadaSummary();
+  const st = streaks();
+  const plan = store.state.qadaPlan || 5;
+  const daysLeft = Math.ceil(Q.total / plan);
+  const finish = addDays(new Date(), daysLeft);
+  const weekMade = [...Array(7)].reduce((a, _, i) => a + (store.state.qadaLog[dateKey(addDays(new Date(), -i))] || 0), 0);
+  const heatDays = [...Array(14)].map((_, i) => addDays(new Date(), -13 + i));
+  const sinceLabel = L.start.toLocaleDateString([], { day: 'numeric', month: 'long', year: 'numeric' });
+
   return `
-  <header class="top"><h1>Progress & settings</h1></header>
+  <header class="top row between">
+    <h1>Dashboard</h1>
+    <a class="btn small" href="#/settings">⚙️ Settings</a>
+  </header>
 
   <section class="card">
-    <h2>📊 Your progress</h2>
+    <div class="row between"><h2>🕌 Since you started</h2><span class="badge">${esc(sinceLabel)} · ${num(L.days)} day${L.days === 1 ? '' : 's'}</span></div>
+    <div class="dash-tiles">
+      <div class="tile"><strong>${num(L.prayed)}</strong><span>salah prayed</span><em>${pct(L.prayed, L.due)}% of ${num(L.due)}</em></div>
+      <div class="tile"><strong>${num(L.sum.jamaah + L.sum.ontime)}</strong><span>on time</span><em>${num(L.sum.jamaah)} in jama'ah</em></div>
+      <div class="tile bad"><strong>${num(L.sum.missed)}</strong><span>missed</span><em>${num(L.sum.late)} prayed late</em></div>
+      <div class="tile owe"><strong>${num(Q.total)}</strong><span>qada owed</span><em>${num(Q.made)} made up</em></div>
+    </div>
+    ${stackBar(L.sum, L.due)}
+    <div class="legend">${SEGMENTS.map(([k, l, c]) => `<span><i class="sw" style="background:${c}"></i>${l} ${num(L.sum[k])}</span>`).join('')}</div>
+    ${L.sum.none ? `<p class="muted small">${num(L.sum.none)} prayers since ${esc(sinceLabel)} aren't logged. Tap a day below or on Today to fill them in. Unlogged prayers are not counted as qada.</p>` : ''}
+    <details class="startdate">
+      <summary>Change the start date</summary>
+      <label class="field">Count from
+        <input class="input" type="date" data-change="start-date" value="${esc(inceptionKey())}" max="${dateKey()}">
+      </label>
+      <p class="muted small">Leave it as your first tracked day, or choose the day you started using the app.</p>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2>📋 By prayer</h2>
+    <table class="ptable">
+      <thead><tr><th>Prayer</th><th>Prayed</th><th>On time</th><th>Missed</th><th>Owed</th></tr></thead>
+      <tbody>
+        ${FARD.map((p) => {
+          const c = L.per[p.id];
+          const due = c.jamaah + c.ontime + c.late + c.missed + c.none;
+          return `<tr>
+            <td><strong>${p.en}</strong>${stackBar(c, due)}</td>
+            <td>${num(c.jamaah + c.ontime + c.late)}</td>
+            <td>${pct(c.jamaah + c.ontime, due)}%</td>
+            <td>${num(c.missed)}</td>
+            <td><strong>${num(Q.perPrayer[p.id].owed)}</strong></td>
+          </tr>`;
+        }).join('')}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>🔥 Consistency</h2>
     <div class="stats">
       <div><strong>${st.cur}</strong><span>day streak</span></div>
       <div><strong>${st.best}</strong><span>best streak</span></div>
-      <div><strong>${total ? Math.round((prayed / total) * 100) : 0}%</strong><span>prayed (7d)</span></div>
-      <div><strong>${total ? Math.round((onTime / total) * 100) : 0}%</strong><span>on time (7d)</span></div>
     </div>
     <div class="heat">
       <div class="heat-labels">${FARD.map((p) => `<span>${p.en[0]}</span>`).join('')}</div>
-      ${days.map((d) => {
+      ${heatDays.map((d) => {
         const k = dateKey(d);
         const f = store.state.days[k]?.fard || {};
         return `<a class="heat-col" href="#/today?d=${k}" title="${d.toDateString()}">${FARD.map((p) => `<span class="dot ${f[p.id] ? 'd-' + f[p.id] : ''}"></span>`).join('')}<em>${d.getDate()}</em></a>`;
       }).join('')}
     </div>
     <div class="legend"><span class="dot d-jamaah"></span>Jama'ah <span class="dot d-ontime"></span>On time <span class="dot d-late"></span>Late <span class="dot d-missed"></span>Missed</div>
-    <p class="muted small">Tap a day to fill in or correct it.</p>
+    <p class="muted small">A streak counts days with all five prayed. Tap a day to fill it in or correct it.</p>
   </section>
 
-  <section class="card">
-    <h2>⏳ Qada (missed prayers to make up)</h2>
-    <div class="row center gap">
-      <button class="btn round" data-action="qada" data-d="-1">−</button>
-      <div class="qada-n">${store.state.qada}</div>
-      <button class="btn round" data-action="qada" data-d="1">+</button>
+  <section class="card qada-card" id="qada">
+    <div class="row between"><h2>⏳ Qada owed</h2><span class="qada-big">${num(Q.total)}</span></div>
+    ${Q.total ? '' : '<p class="muted">Alhamdulillah, you don\'t owe any qada right now.</p>'}
+    <div class="qrows">
+      ${FARD.map((p) => {
+        const q = Q.perPrayer[p.id];
+        return `<div class="qrow">
+          <div class="grow"><strong>${p.en}</strong> <span class="muted small">${RAKAHS[p.id]} rak'ahs</span>
+            <div class="muted small">${num(q.missed)} missed on tracker${q.extra ? ` + ${num(q.extra)} estimated` : ''}${q.done ? ` − ${num(q.done)} made up` : ''}</div></div>
+          <div class="q-owed">${num(q.owed)}</div>
+          <button class="btn small primary" data-action="qada-made" data-p="${p.id}" ${q.owed || Q.any ? '' : 'disabled'}>✓ Made up 1</button>
+          <button class="btn small ghost" data-action="qada-undo" data-p="${p.id}" aria-label="Undo one ${p.en}" ${q.done || store.state.qadaDone.any ? '' : 'disabled'}>↶</button>
+        </div>`;
+      }).join('')}
+      ${Q.any ? `<div class="qrow"><div class="grow"><strong>Unspecified</strong><div class="muted small">From your old qada counter, prayer not recorded. Making up any prayer reduces this once that prayer is cleared.</div></div><div class="q-owed">${num(Q.any)}</div></div>` : ''}
     </div>
-    <p class="muted small center">Marking a prayer as "Missed" adds 1. Tap − each time you make one up.</p>
+
+    ${Q.total ? `
+    <div class="qplan">
+      <label class="field">My plan
+        <select class="input" data-change="qada-plan">
+          ${[1, 2, 3, 5, 10, 15, 20].map((n) => `<option value="${n}" ${plan === n ? 'selected' : ''}>${n} qada a day${n === 5 ? ' (one with each fard)' : ''}</option>`).join('')}
+        </select>
+      </label>
+      <p>At <strong>${plan} a day</strong> you'll be clear in <strong>${num(daysLeft)} day${daysLeft === 1 ? '' : 's'}</strong>, in sha Allah, around <strong>${finish.toLocaleDateString([], { day: 'numeric', month: 'long', year: 'numeric' })}</strong>.</p>
+      <p class="muted small">Made up this week: ${num(weekMade)} · all time: ${num(Q.made)}</p>
+    </div>` : ''}
+
+    <details class="qest">
+      <summary>➕ Add prayers missed before you started tracking</summary>
+      <p class="muted small">In the Shafi'i school every fard missed since reaching puberty (bulugh) must be made up. If you're not sure of the number, estimate on the high side, so that you are certain nothing is left.</p>
+      <div class="est-grid">
+        <label>Years <input class="input" type="number" min="0" max="80" id="est-y" value="0"></label>
+        <label>Months <input class="input" type="number" min="0" max="11" id="est-m" value="0"></label>
+        <label>Days <input class="input" type="number" min="0" max="31" id="est-d" value="0"></label>
+      </div>
+      <button class="btn block" data-action="qada-est">Add all 5 prayers for this period</button>
+      <p class="muted small">Or adjust one prayer at a time:</p>
+      ${FARD.map((p) => `<div class="row between adj-row"><span>${p.en}${Q.perPrayer[p.id].extra ? ` <span class="muted small">(${num(Q.perPrayer[p.id].extra)} estimated)</span>` : ''}</span>
+        <span class="row gap">
+          <button class="btn small round" data-action="qada-adj" data-p="${p.id}" data-d="-1" aria-label="Remove one ${p.en}">−</button>
+          <button class="btn small round" data-action="qada-adj" data-p="${p.id}" data-d="1" aria-label="Add one ${p.en}">+</button>
+        </span></div>`).join('')}
+    </details>
   </section>
+
+  <section class="card guide">
+    <h2>📖 How and when to make up qada (Shafi'i)</h2>
+    <details open><summary>When</summary>
+      <ul>
+        <li><strong>As soon as you can.</strong> A prayer missed <em>without</em> a valid excuse must be made up straight away; spend your free time on it. One missed through sleep or forgetting should also be made up promptly (recommended, not sinful to delay).</li>
+        <li><strong>Any time, day or night.</strong> In the Shafi'i school qada may be prayed even in the times when voluntary prayer is disliked (after Fajr, after Asr, at sunrise and at zawal), because it has a reason.</li>
+        <li><strong>Before voluntary prayers.</strong> Scholars of the school (e.g. Ibn Hajar al-Haytami) say that someone who owes prayers missed without excuse should use their time for qada instead of nafl. A simple routine: pray one qada with each fard.</li>
+      </ul>
+    </details>
+    <details><summary>How</summary>
+      <ul>
+        <li><strong>Exactly like the original prayer:</strong> Fajr 2, Dhuhr 4, Asr 4, Maghrib 3, Isha 4 rak'ahs.</li>
+        <li><strong>Intention:</strong> intend the specific prayer, e.g. "the fard of Dhuhr". Adding "qada" is good but not required.</li>
+        <li><strong>Order:</strong> it is sunnah to pray them in order (Fajr, Dhuhr, Asr…) and to pray a recent qada before the current prayer, unless the current prayer's time is running out.</li>
+        <li><strong>Recitation:</strong> follows the time you pray it, not the original prayer: aloud from Maghrib until sunrise, quietly during the day.</li>
+        <li><strong>Iqamah:</strong> say the iqamah before each qada prayer.</li>
+        <li><strong>Travel:</strong> a prayer missed while travelling may be shortened if made up while still travelling; if you make it up at home, pray it in full.</li>
+        <li><strong>Not owed:</strong> prayers missed during menstruation or post-natal bleeding are not made up.</li>
+      </ul>
+    </details>
+    <p class="muted small">Based on the Shafi'i school (al-Minhaj of Imam an-Nawawi and its commentaries). For your own situation, ask a local scholar.</p>
+  </section>`;
+}
+
+function viewSettings() {
+  const s = store.settings;
+  return `
+  <header class="top row between"><h1>Settings</h1><a class="btn small" href="#/more">‹ Dashboard</a></header>
 
   ${athanCard()}
 
@@ -731,16 +890,16 @@ function scheduleAthan() {
 }
 
 // ---------- render ----------
-const VIEWS = { today: viewToday, sunnah: viewSunnah, duas: viewDuas, quran: viewQuran, more: viewMore };
+const VIEWS = { today: viewToday, sunnah: viewSunnah, duas: viewDuas, quran: viewQuran, more: viewDashboard, settings: viewSettings };
 
 function render() {
   const r = route();
   const name = VIEWS[r.parts[0]] ? r.parts[0] : 'today';
   $app.innerHTML = VIEWS[name](r);
-  document.querySelectorAll('.tabbar a').forEach((a) => a.classList.toggle('active', a.dataset.tab === name));
+  document.querySelectorAll('.tabbar a').forEach((a) => a.classList.toggle('active', a.dataset.tab === (name === 'settings' ? 'more' : name)));
   document.querySelector('.wday.sel')?.scrollIntoView({ inline: 'center', block: 'nearest' });
   if (name === 'quran') hydrateQuran();
-  if (name === 'more') hydrateAthan();
+  if (name === 'settings') hydrateAthan();
   if (name === 'today') hydrateAyah();
   if (name === 'duas') hydrateDhikr();
 }
@@ -876,7 +1035,22 @@ const ACTIONS = {
     saveNow();
   },
   'toggle-translation'() { store.updateSettings({ showTranslation: !store.settings.showTranslation }); hydrateQuran(); },
-  qada(el) { store.state.qada = Math.max(0, store.state.qada + Number(el.dataset.d)); saveNow(); rerenderKeepScroll(); },
+  'qada-made'(el) {
+    if (store.makeUpQada(el.dataset.p, 1, dateKey())) { vibrate(); toast(`Qada ${PRAYER_NAME[el.dataset.p]} recorded. May Allah accept it`); }
+    else toast('Nothing owed for that prayer');
+    rerenderKeepScroll();
+  },
+  'qada-undo'(el) { if (store.makeUpQada(el.dataset.p, -1, dateKey())) toast('Undone'); rerenderKeepScroll(); },
+  'qada-adj'(el) { store.addQadaEstimate(el.dataset.p, Number(el.dataset.d)); rerenderKeepScroll(); },
+  'qada-est'() {
+    const v = (id) => Math.max(0, Math.floor(Number(document.getElementById(id)?.value) || 0));
+    const days = Math.round(v('est-y') * 365.25 + v('est-m') * 30.44 + v('est-d'));
+    if (!days) { toast('Enter how long first'); return; }
+    if (!confirm(`Add ${days.toLocaleString()} of each prayer (${(days * 5).toLocaleString()} in total) to your qada?`)) return;
+    for (const p of FARD) store.addQadaEstimate(p.id, days);
+    toast(`Added ${(days * 5).toLocaleString()} prayers to qada`);
+    rerenderKeepScroll();
+  },
   export() {
     const blob = new Blob([store.exportJSON()], { type: 'application/json' });
     const a = document.createElement('a');
@@ -906,6 +1080,8 @@ document.addEventListener('change', async (e) => {
   if (!kind) return;
   if (kind === 'city' && el.value !== '') setCity(Number(el.value));
   if (kind === 'sunnah') { store.toggleSunnah(el.dataset.key, el.dataset.id, el.checked); vibrate(); rerenderKeepScroll(); }
+  if (kind === 'qada-plan') { store.state.qadaPlan = Number(el.value); saveNow(); rerenderKeepScroll(); }
+  if (kind === 'start-date' && el.value) { store.state.startDate = el.value <= dateKey() ? el.value : dateKey(); saveNow(); rerenderKeepScroll(); }
   if (kind === 'widget-theme') {
     await Athan.setWidgetTheme(el.value);
     saveNow(); toast('Widget style saved');

@@ -297,3 +297,36 @@ details summary { cursor: pointer; font-size: .9rem; color: var(--brand-2); font
 .ayah-card .arabic.quran { font-size: 1.5rem; line-height: 2.2; margin: 4px 0 8px; }
 .ayah-card .en { font-size: .92rem; }
 .ayah-foot { margin-top: 10px; }
+
+/* ---------- dashboard ---------- */
+.dash-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0 14px; }
+.tile { background: var(--bg, rgba(0,0,0,.03)); border: 1px solid var(--line); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; }
+.tile strong { font-size: 1.6rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.tile span { font-size: .85rem; }
+.tile em { font-style: normal; font-size: .75rem; color: var(--muted); margin-top: 2px; }
+.tile.bad strong { color: var(--miss); }
+.tile.owe strong { color: var(--late); }
+.stackbar { display: flex; gap: 2px; height: 10px; border-radius: 4px; overflow: hidden; margin: 6px 0; }
+.stackbar span { min-width: 3px; }
+.stackbar.empty { background: var(--line); }
+.legend .sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+.legend > span { margin-right: 10px; white-space: nowrap; }
+.ptable { width: 100%; border-collapse: collapse; font-size: .88rem; font-variant-numeric: tabular-nums; }
+.ptable th { text-align: right; font-weight: 600; color: var(--muted); font-size: .75rem; padding: 4px 4px 6px; }
+.ptable th:first-child, .ptable td:first-child { text-align: left; }
+.ptable td { text-align: right; padding: 8px 4px; border-top: 1px solid var(--line); vertical-align: top; }
+.ptable td:first-child { width: 38%; }
+.ptable .stackbar { height: 6px; margin: 4px 0 0; }
+.qada-big { font-size: 1.8rem; font-weight: 700; color: var(--late); font-variant-numeric: tabular-nums; }
+.qrow { display: flex; align-items: center; gap: 8px; padding: 10px 0; border-top: 1px solid var(--line); }
+.q-owed { font-size: 1.2rem; font-weight: 700; min-width: 2.5ch; text-align: right; font-variant-numeric: tabular-nums; }
+.btn.ghost { background: transparent; border-color: var(--line); }
+.qplan { margin-top: 10px; padding: 12px; border-radius: 12px; background: var(--gold-soft); }
+.qplan p { margin: 6px 0 0; }
+.qest, .startdate { margin-top: 12px; }
+.qest summary, .startdate summary, .guide summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+.est-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0; }
+.est-grid label { font-size: .8rem; color: var(--muted); }
+.adj-row { padding: 6px 0; border-top: 1px solid var(--line); }
+.guide ul { padding-left: 18px; margin: 6px 0 10px; }
+.guide li { margin-bottom: 6px; font-size: .9rem; }
