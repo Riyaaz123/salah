@@ -700,6 +700,11 @@ function athanCard() {
         </select>
       </label>
     </div>
+    ${Athan.hasPlayer() ? `<label style="margin-top:10px;display:block">Home-screen ayah widget style
+      <select class="input" data-change="widget-theme">
+        ${Athan.WIDGET_THEMES.map(([v, l]) => opt(v, a.widgetTheme || 'cream', l)).join('')}
+      </select>
+    </label>` : ''}
     <div class="row gap wrap" style="margin-top:10px">
       <button class="btn small" data-action="athan-test">▶ Test athaan</button>
       <button class="btn small" data-action="athan-test-fajr">▶ Test Fajr athaan</button>
@@ -907,6 +912,10 @@ document.addEventListener('change', async (e) => {
   if (!kind) return;
   if (kind === 'city' && el.value !== '') setCity(Number(el.value));
   if (kind === 'sunnah') { store.toggleSunnah(el.dataset.key, el.dataset.id, el.checked); vibrate(); rerenderKeepScroll(); }
+  if (kind === 'widget-theme') {
+    await Athan.setWidgetTheme(el.value);
+    saveNow(); toast('Widget style saved');
+  }
   if (kind === 'athan-volume') {
     await Athan.setVolume(Number(el.value));
     saveNow(); toast('Volume saved. Tap ▶ Test athaan to hear it');

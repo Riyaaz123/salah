@@ -12,7 +12,7 @@ const PRAYERS = [
 const CH = { athan: 'athan_v1', fajr: 'athan_fajr_v1', notify: 'prayer_v1', remind: 'reminder_v1' };
 const DAYS_AHEAD = 14;
 
-export const DEFAULT_ATHAN = { fajr: 'athan', dhuhr: 'athan', asr: 'athan', maghrib: 'athan', isha: 'athan', reminder: 0, volume: 0.6 };
+export const DEFAULT_ATHAN = { fajr: 'athan', dhuhr: 'athan', asr: 'athan', maghrib: 'athan', isha: 'athan', reminder: 0, volume: 0.6, widgetTheme: 'cream' };
 
 const cap = () => window.Capacitor;
 export const isNative = () => !!cap()?.isNativePlatform?.();
@@ -143,6 +143,7 @@ export function reschedule() {
       await ATH().setVolume({ volume: a.volume ?? 0.6 });
       await ATH().schedule({ alarms });
     }
+    applyWidgetTheme(a.widgetTheme || 'cream');
   })().catch((e) => console.warn('athan reschedule failed', e)).finally(() => { busy = null; });
   return busy;
 }
@@ -173,6 +174,16 @@ const fmt = (d) => d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit'
 /** Stop an athaan that is playing. */
 export async function stop() {
   if (hasPlayer()) await ATH().stop();
+}
+
+export const WIDGET_THEMES = [['cream', 'Light cream'], ['green', 'Dark green'], ['glass', 'See-through'], ['black', 'Black & gold']];
+/** Older APKs have no widget: ignore quietly. */
+function applyWidgetTheme(t) {
+  if (hasPlayer() && ATH()?.setWidgetTheme) return ATH().setWidgetTheme({ theme: t }).catch(() => {});
+}
+export async function setWidgetTheme(t) {
+  athanSettings().widgetTheme = t;
+  await applyWidgetTheme(t);
 }
 
 /** Save a new athaan volume (0..1) and apply it straight away. */
