@@ -665,12 +665,18 @@ function athanCard() {
           ${[0, 5, 10, 15, 20, 30].map((m) => opt(m, a.reminder, m ? m + ' min before' : 'No reminder')).join('')}
         </select>
       </label>
+      <label>Athaan volume
+        <select class="input" data-change="athan-volume">
+          ${[[0.2, 'Very soft'], [0.35, 'Soft'], [0.5, 'Medium'], [0.6, 'Medium-loud'], [0.8, 'Loud'], [1, 'Full']].map(([v, l]) => opt(v, a.volume ?? 0.6, `${l} (${Math.round(v * 100)}%)`)).join('')}
+        </select>
+      </label>
     </div>
     <div class="row gap wrap" style="margin-top:10px">
       <button class="btn small" data-action="athan-test">▶ Test athaan</button>
       <button class="btn small" data-action="athan-test-fajr">▶ Test Fajr athaan</button>
+      ${Athan.hasPlayer() ? '<button class="btn small danger" data-action="athan-stop">■ Stop</button>' : ''}
     </div>
-    <p class="muted small">Tip: on Samsung, go to Settings → Apps → Salah → Battery and choose <strong>Unrestricted</strong> so alarms are never delayed. Swipe the notification away to stop the athaan.</p>
+    <p class="muted small">Tip: on Samsung, go to Settings → Apps → Salah → Battery and choose <strong>Unrestricted</strong> so alarms are never delayed. ${Athan.hasPlayer() ? 'To stop the athaan, tap <strong>Stop athaan</strong> on its notification. The volume setting is a share of your phone\'s <strong>alarm</strong> volume.' : 'Swipe the notification away to stop the athaan.'}</p>
     <p class="muted small">Athaan recording: Masjid al-Haram, Makkah, recorded by Seyfula Islam (<a href="https://commons.wikimedia.org/wiki/File:Adhan,_Great_Mosque_of_Mecca_-_Jan_21,_2013.webm" target="_blank" rel="noopener">Wikimedia Commons</a>, CC BY 3.0).</p>
   </section>`;
 }
@@ -682,10 +688,10 @@ async function hydrateAthan() {
   const bits = [];
   if (st.display !== 'granted') bits.push('⚠️ Notifications are blocked. <button class="btn tiny primary" data-action="athan-perm">Allow notifications</button>');
   if (st.exact === 'denied') bits.push('⚠️ Exact alarms are off, so athaan may come late. <button class="btn tiny primary" data-action="athan-exact">Turn on</button>');
-  if (!bits.length) bits.push(`✅ Alarms active: ${st.pending} scheduled for the next 2 weeks.`);
-  bits.push(st.alarmVolume
-    ? '🔊 Athaan plays on your <strong>alarm volume</strong>, even when the phone is on silent.'
-    : '⚠️ This version plays the athaan on notification volume, so it\'s silent when your phone is muted. Install the latest Salah APK to fix this.');
+  if (!bits.length) bits.push(`✅ Alarms active: ${st.pending + (st.player?.scheduled || 0)} scheduled for the next 2 weeks.`);
+  bits.push(st.player
+    ? '🔊 Athaan rings like an <strong>alarm clock</strong>, even when the phone is on silent.'
+    : '⚠️ This version can\'t ring on silent. Install the latest Salah APK to fix this.');
   el.innerHTML = bits.join('<br>');
 }
 
@@ -788,8 +794,9 @@ const ACTIONS = {
   },
   async 'athan-perm'() { await Athan.requestPermission(); scheduleAthan(); hydrateAthan(); },
   async 'athan-exact'() { await Athan.openExactAlarmSettings(); },
-  async 'athan-test'() { await Athan.test('athan'); toast('Athaan will play in 5 seconds…'); },
-  async 'athan-test-fajr'() { await Athan.test('fajr'); toast('Fajr athaan will play in 5 seconds…'); },
+  async 'athan-test'() { const now = await Athan.test('athan'); toast(now ? 'Playing athaan… tap ■ Stop to end it' : 'Athaan will play in 5 seconds…'); },
+  async 'athan-test-fajr'() { const now = await Athan.test('fajr'); toast(now ? 'Playing Fajr athaan… tap ■ Stop to end it' : 'Fajr athaan will play in 5 seconds…'); },
+  async 'athan-stop'() { await Athan.stop(); },
   chip(el) {
     const on = !store.day(el.dataset.key).sunnah[el.dataset.id];
     store.toggleSunnah(el.dataset.key, el.dataset.id, on);
@@ -870,6 +877,10 @@ document.addEventListener('change', async (e) => {
   if (!kind) return;
   if (kind === 'city' && el.value !== '') setCity(Number(el.value));
   if (kind === 'sunnah') { store.toggleSunnah(el.dataset.key, el.dataset.id, el.checked); vibrate(); rerenderKeepScroll(); }
+  if (kind === 'athan-volume') {
+    await Athan.setVolume(Number(el.value));
+    saveNow(); toast('Volume saved. Tap ▶ Test athaan to hear it');
+  }
   if (kind === 'athan') {
     Athan.athanSettings()[el.dataset.key] = el.dataset.num ? Number(el.value) : el.value;
     saveNow(); toast('Saved'); scheduleAthan();

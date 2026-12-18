@@ -12,11 +12,15 @@ const PRAYERS = [
 const CH = { athan: 'athan_v1', fajr: 'athan_fajr_v1', notify: 'prayer_v1', remind: 'reminder_v1' };
 const DAYS_AHEAD = 14;
 
-export const DEFAULT_ATHAN = { fajr: 'athan', dhuhr: 'athan', asr: 'athan', maghrib: 'athan', isha: 'athan', reminder: 0 };
+export const DEFAULT_ATHAN = { fajr: 'athan', dhuhr: 'athan', asr: 'athan', maghrib: 'athan', isha: 'athan', reminder: 0, volume: 0.6 };
 
 const cap = () => window.Capacitor;
 export const isNative = () => !!cap()?.isNativePlatform?.();
 const LN = () => cap()?.Plugins?.LocalNotifications;
+// Native athaan player (newer APKs): real alarms that play the athaan on the alarm
+// stream with MediaPlayer, so it rings even when the phone is on silent.
+const ATH = () => cap()?.Plugins?.Athan;
+export const hasPlayer = () => isNative() && !!cap()?.isPluginAvailable?.('Athan');
 
 export function athanSettings() {
   if (!store.settings.athan) store.settings.athan = { ...DEFAULT_ATHAN };
@@ -59,7 +63,9 @@ export async function status() {
   try { exact = (await ln.checkExactNotificationSetting()).exact_alarm; } catch { /* older Android: always allowed */ }
   const pending = await ln.getPending().catch(() => ({ notifications: [] }));
   await ensureChannels().catch(() => {});
-  return { native: true, display: perm.display, exact, pending: pending.notifications.length, alarmVolume };
+  let player = null;
+  if (hasPlayer()) player = await ATH().status().catch(() => null);
+  return { native: true, display: perm.display, exact, pending: pending.notifications.length, alarmVolume, player };
 }
 
 export async function requestPermission() {
@@ -94,6 +100,8 @@ export function reschedule() {
 
     const now = Date.now();
     const list = [];
+    const alarms = []; // for the native athaan player
+    const usePlayer = hasPlayer();
     const base = new Date();
     for (let d = 0; d < DAYS_AHEAD; d++) {
       const day = new Date(base.getFullYear(), base.getMonth(), base.getDate() + d, 12);
@@ -104,7 +112,9 @@ export function reschedule() {
         const at = t[p.id];
         if (mode === 'off' || !at) return;
         const name = p.id === 'dhuhr' && friday ? "Jumu'ah" : p.en;
-        if (at.getTime() > now) {
+        if (at.getTime() > now && mode === 'athan' && usePlayer) {
+          alarms.push({ id: nid(day, i, 1), at: at.getTime(), fajr: p.id === 'fajr', title: `${name} · ${fmt(at)}`, body: `It's time for ${name}. Hayya 'ala-s-salah 🕌` });
+        } else if (at.getTime() > now) {
           list.push({
             id: nid(day, i, 1),
             title: `${name} · ${fmt(at)}`,
@@ -129,6 +139,10 @@ export function reschedule() {
       });
     }
     if (list.length) await ln.schedule({ notifications: list });
+    if (usePlayer) {
+      await ATH().setVolume({ volume: a.volume ?? 0.6 });
+      await ATH().schedule({ alarms });
+    }
   })().catch((e) => console.warn('athan reschedule failed', e)).finally(() => { busy = null; });
   return busy;
 }
@@ -136,6 +150,11 @@ export function reschedule() {
 /** Fires a test athaan 5 seconds from now. */
 export async function test(kind = 'athan') {
   if (!isNative()) return;
+  if (hasPlayer()) {
+    await ATH().setVolume({ volume: athanSettings().volume ?? 0.6 });
+    await ATH().play({ fajr: kind === 'fajr' });
+    return 'now';
+  }
   await requestPermission();
   await ensureChannels();
   await LN().schedule({
@@ -150,3 +169,14 @@ export async function test(kind = 'athan') {
 }
 
 const fmt = (d) => d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+
+/** Stop an athaan that is playing. */
+export async function stop() {
+  if (hasPlayer()) await ATH().stop();
+}
+
+/** Save a new athaan volume (0..1) and apply it straight away. */
+export async function setVolume(v) {
+  athanSettings().volume = v;
+  if (hasPlayer()) await ATH().setVolume({ volume: v });
+}
